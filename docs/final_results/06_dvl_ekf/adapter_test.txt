@@ -1,0 +1,2 @@
+PASS Ping conversion, duplicate, zero, negative, NaN, ±inf, high and stale rejection
+PASS DVL FLU to FRD, dt, quality at sigma=0.5, duplicate, stale and negative covariance rejection

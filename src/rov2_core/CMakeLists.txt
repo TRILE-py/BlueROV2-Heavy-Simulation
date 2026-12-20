@@ -1,0 +1,15 @@
+cmake_minimum_required(VERSION 3.16)
+project(rov2_core LANGUAGES CXX)
+
+add_library(rov2_core src/actuation.cpp)
+target_compile_features(rov2_core PUBLIC cxx_std_17)
+target_include_directories(rov2_core PUBLIC include)
+set_target_properties(rov2_core PROPERTIES CXX_EXTENSIONS OFF)
+
+include(CTest)
+if(BUILD_TESTING)
+  add_executable(rov2_core_test test/core_test.cpp)
+  target_link_libraries(rov2_core_test PRIVATE rov2_core)
+  set_target_properties(rov2_core_test PROPERTIES CXX_EXTENSIONS OFF)
+  add_test(NAME rov2_core_contract COMMAND rov2_core_test)
+endif()

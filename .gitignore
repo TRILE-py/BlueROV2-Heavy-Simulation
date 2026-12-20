@@ -1,0 +1,69 @@
+# ROS 2 / colcon workspace output
+/build/
+/install/
+/log/
+/build_humble/
+/install_humble/
+/log_humble/
+
+# Locally installed Gazebo Harmonic runtime
+/.local/harmonic/
+
+# Python caches
+__pycache__/
+*.py[cod]
+.pytest_cache/
+
+# Standalone ArduSub SITL checkout, dependencies and runtime state
+/external/ardupilot/
+/external/.sitl-python/
+/external/sitl-run/
+/external/ardupilot_gazebo/
+/external/.gazebo-deps/
+
+# Local QGroundControl AppImage and profile
+/external/qgroundcontrol/
+
+# Local Ping Viewer AppImage and independent sensor profiles
+/external/ping-viewer/
+
+# Local development
+.vscode/
+.agents/
+.aws/
+.codex/
+.local/
+backups/
+note
+
+# External firmware repositories
+/external/bluerov_custommode/
+/external/stock_fresh/
+
+# Binary applications
+*.AppImage
+*.so
+*.o
+*.a
+
+# Simulation logs
+*.tlog
+*.BIN
+*.bin
+*.log
+*.bag
+*.db3
+
+# Compressed archives
+*.zip
+*.zip.sha256
+*.tar.gz
+*.7z
+
+# Private configuration
+.env
+.env.*
+*.pem
+*.key
+*.p12
+credentials

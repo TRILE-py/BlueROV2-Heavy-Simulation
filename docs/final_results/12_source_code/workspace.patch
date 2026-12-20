@@ -1,0 +1,249 @@
+--- a/external/rov2_keyboard.py
++++ b/external/rov2_keyboard.py
+@@ -21,7 +21,7 @@
+ CAMERA_BUTTONS = {'i': (10, 22), 'k': (9, 23), 'o': (7, 21)}
+ LIGHT_BUTTONS = {'bracketleft': (13, 33), 'bracketright': (14, 32)}
+ BUTTON_PARAMS = tuple(f'BTN{i}_FUNCTION' for i in (7, 9, 10, 11, 12, 13, 14))
+-MODES = {'1': (19, 'Manual'), '2': (0, 'Stabilize'),
++MODES = {'5': (22, 'PosHoldDistance'), '1': (19, 'Manual'), '2': (0, 'Stabilize'),
+          '3': (2, 'Depth Hold'), '4': (16, 'Position Hold')}
+ MODE_NAMES = dict(MODES.values())
+ KEYS = (MOTION | set(GAIN_BUTTONS) | set(CAMERA_BUTTONS) | set(LIGHT_BUTTONS)
+@@ -419,6 +419,8 @@
+         if now - self.last_request < 1:
+             return
+         self.last_request = now
++        if 'PHDS_ACTION' not in self.params:
++            self.link.mav.param_request_read_send(*self.target, b'PHDS_ACTION', -1)
+         for name in BUTTON_PARAMS:
+             self.link.mav.param_request_read_send(*self.target, name.encode(), -1)
+         self.link.mav.param_request_read_send(*self.target, b'SERVO9_FUNCTION', -1)
+@@ -500,6 +502,8 @@
+             self.command(self.mav.MAV_CMD_COMPONENT_ARM_DISARM, 1)
+         elif len(edges & MODES.keys()) == 1:
+             key = next(iter(edges & MODES.keys()))
++            if key == '5' and self.params.get('PHDS_ACTION') != 0:
++                return
+             mode = MODES[key][0]
+             if key == '4' and self.heartbeat.custom_mode == mode:
+                 mode = MODES['3'][0]
+--- /dev/null
++++ b/src/rov2_gazebo/config/freshwater.parm
+@@ -0,0 +1 @@
++BARO_SPEC_GRAV 1.001020408
+--- /dev/null
++++ b/src/rov2_gazebo/config/custom_distance.parm
+@@ -0,0 +1,8 @@
++# Simulation only. MAVLink forward sonar, metres, no contact by default.
++RNGFND1_TYPE 10
++RNGFND1_ORIENT 0
++RNGFND1_MIN 0.30
++RNGFND1_MAX 8.0
++PHDS_DIST_MIN 1.0
++PHDS_ACTION 0
++PHDS_USE_EKF 0
+--- a/src/rov2_gazebo/scripts/dvl_mavlink.py
++++ b/src/rov2_gazebo/scripts/dvl_mavlink.py
+@@ -3,6 +3,9 @@
+ 
+ import math
+ import time
++
++from sensor_msgs.msg import Range
++import numpy as np
+ 
+ from geometry_msgs.msg import TwistWithCovarianceStamped
+ from pymavlink import mavutil
+@@ -20,6 +23,10 @@
+         self.link = mavutil.mavlink_connection(
+             'udpin:127.0.0.1:14680', source_system=1,
+             source_component=mavutil.mavlink.MAV_COMP_ID_VISUAL_INERTIAL_ODOMETRY)
++        if self.declare_parameter('forward_ping', False).value:
++            self.create_subscription(Range, '/rov2/altimeter/range', self.ping,
++                                     qos_profile_sensor_data)
++        self.last_ping = None
+         self.last_heartbeat = None
+         self.origin_confirmed = False
+         self.origin_sent = -math.inf
+@@ -48,14 +55,42 @@
+             self.link.mav.set_gps_global_origin_send(self.link.target_system, *ORIGIN)
+             self.origin_sent = now
+ 
++    def ping(self, message):
++        stamp = message.header.stamp
++        ms = stamp.sec * 1000 + stamp.nanosec // 1000000
++        now = self.get_clock().now().nanoseconds // 1000000
++        if (not self.last_heartbeat or time.monotonic() - self.last_heartbeat > 3
++                or not 0 <= now - ms < 300 or message.header.frame_id != 'rov2_ping_link'
++                or not math.isfinite(message.range)
++                or not message.min_range <= message.range <= message.max_range
++                or (self.last_ping is not None and self.last_ping <= now and ms <= self.last_ping)):
++            return  # do not refresh backend with a synthetic measurement
++        self.last_ping = ms
++        self.link.mav.distance_sensor_send(
++            ms % (1 << 32), round(100 * message.min_range), round(100 * message.max_range),
++            round(100 * message.range), mavutil.mavlink.MAV_DISTANCE_SENSOR_ULTRASOUND,
++            20, mavutil.mavlink.MAV_SENSOR_ROTATION_NONE, 255,
++            message.field_of_view, message.field_of_view, signal_quality=0)
++
+     def forward(self, message):
+         stamp = message.header.stamp
+         usec = stamp.sec * 1000000 + stamp.nanosec // 1000
+         v = message.twist.twist.linear
+-        if (not all(math.isfinite(a) for a in (v.x, v.y, v.z)) or
++        cov = np.asarray(message.twist.covariance).reshape(6, 6)[:3, :3]
++        age = self.get_clock().now().nanoseconds // 1000 - usec
++        if (not 0 <= age < 300000 or not np.isfinite(cov).all() or
++                not np.allclose(cov, cov.T, atol=1e-10) or
++                not all(math.isfinite(a) for a in (v.x, v.y, v.z)) or
+                 self.last_heartbeat is None or time.monotonic() - self.last_heartbeat > 3):
+             self.previous = None
+             return
++        eig = np.linalg.eigvalsh(cov)
++        if eig[0] < -1e-10 or eig[-1] <= 0:
++            self.previous = None
++            return
++        # Inverse of EK3_VIS_VERR_MIN/MAX interpolation for our two SITL profiles.
++        sigma = math.sqrt(eig[-1])
++        quality = max(0., min(100., 100. * (0.9 - sigma) / 0.8))
+         previous = self.previous
+         self.previous = usec
+         if previous is None or not 50000 <= usec - previous <= 150000:
+@@ -64,7 +99,7 @@
+         # BlueOS uses VISION_POSITION_DELTA for downward DVL. ArduSub divides
+         # these body-frame (FRD) deltas by dt before doing body velocity fusion.
+         self.link.mav.vision_position_delta_send(
+-            usec, usec - previous, (0., 0., 0.), (v.x * dt, -v.y * dt, -v.z * dt), 100.)
++            usec, usec - previous, (0., 0., 0.), (v.x * dt, -v.y * dt, -v.z * dt), quality)
+ 
+ 
+ def main():
+--- a/src/rov2_gazebo/scripts/ping_altimeter.py
++++ b/src/rov2_gazebo/scripts/ping_altimeter.py
+@@ -16,6 +16,7 @@
+     def __init__(self):
+         super().__init__('rov2_ping_altimeter')
+         self.field_of_view = math.radians(25)
++        self.rng = random.Random(self.declare_parameter('seed', 2026).value)
+         self.minimum = 0.3
+         self.maximum = self.declare_parameter('max_range', 8.0).value
+         self.cone_cosine = math.cos(self.field_of_view / 2)
+@@ -43,7 +44,7 @@
+             msg.range = -math.inf
+         elif math.isfinite(echo):
+             # Approximation for simulation, not a measured accuracy specification.
+-            msg.range = min(self.maximum, max(self.minimum, random.gauss(echo, 0.005 * echo)))
++            msg.range = min(self.maximum, max(self.minimum, self.rng.gauss(echo, 0.005 * echo)))
+         else:
+             msg.range = math.inf
+         self.output.publish(msg)
+--- a/src/rov2_gazebo/launch/rov2_ardusub.launch.py
++++ b/src/rov2_gazebo/launch/rov2_ardusub.launch.py
+@@ -368,11 +368,17 @@
+     share = Path(get_package_share_directory('rov2_gazebo'))
+     workspace = Path(LaunchConfiguration('workspace').perform(context)).expanduser().resolve()
+     upstream = workspace / 'external' / 'ardupilot'
+-    binary = upstream / 'build' / 'sitl' / 'bin' / 'ardusub'
++    firmware = LaunchConfiguration('firmware').perform(context)
++    custom = firmware == 'custom'
++    folder = {'stock': 'ardupilot', 'fresh': 'stock_fresh',
++              'custom': 'bluerov_custommode'}[firmware]
++    binary = workspace / 'external' / folder / 'build' / 'sitl' / 'bin' / 'ardusub'
+     plugin = share.parent.parent / 'lib' / 'libArduPilotPlugin.so'
+     current = LaunchConfiguration('current').perform(context) == 'true'
+     dvl = LaunchConfiguration('dvl').perform(context) == 'true'
+     ping = LaunchConfiguration('ping').perform(context) == 'true'
++    if custom and not (ping and dvl):
++        raise ValueError('Custom requires dvl:=true ping:=true')
+     ping360 = LaunchConfiguration('ping360').perform(context) == 'true'
+     ping_test_wall = LaunchConfiguration('ping_test_wall').perform(context) == 'true'
+     ping_address = LaunchConfiguration('ping_address').perform(context)
+@@ -424,6 +430,8 @@
+     make_world(share, world, camera_size if camera else None, camera_gpu, dvl,
+                ping_max, ping_test_wall, ping360, current, world_name, bridge_config, turbidity, lights)
+     runtime = workspace / 'external' / 'sitl-run' / ('gazebo-dvl' if dvl else 'gazebo')
++    if firmware != 'stock':
++        runtime = runtime.with_name(f'{firmware}-{runtime.name}')
+     runtime.mkdir(parents=True, exist_ok=True)
+     lock_dir = runtime.parent / 'gazebo'
+     lock_dir.mkdir(exist_ok=True)
+@@ -465,6 +473,10 @@
+         defaults.append(share / 'config' / 'ardusub_dvl.parm')
+     if lights:
+         defaults.append(share / 'config' / 'ardusub_lights.parm')
++    if firmware != 'stock':
++        defaults.append(share / 'config' / 'freshwater.parm')
++    if custom:
++        defaults.append(share / 'config' / 'custom_distance.parm')
+     mavlink_env = {
+         'MAVLINK20': '1',
+         'PYTHONPATH': os.pathsep.join(filter(None, (
+@@ -485,6 +497,7 @@
+             Node(package='rov2_gazebo', executable='rov2_dvl_bridge', output='screen',
+                  parameters=[{'use_sim_time': True}]),
+             Node(package='rov2_gazebo', executable='dvl_mavlink.py', output='screen',
++                 parameters=[{'use_sim_time': True, 'forward_ping': custom}],
+                  additional_env=mavlink_env),
+         ]
+     ping_actions = []
+@@ -631,6 +644,8 @@
+ 
+ def generate_launch_description():
+     return LaunchDescription([
++        DeclareLaunchArgument('firmware', default_value='stock',
++                              choices=['stock', 'fresh', 'custom']),
+         DeclareLaunchArgument('gui', default_value='true', choices=['true', 'false']),
+         DeclareLaunchArgument('ros_domain_id', default_value='43',
+                               description='Dedicated ROS domain for ArduSub Gazebo.'),
+--- a/src/rov2_gazebo/test/check_thrusters.py
++++ b/src/rov2_gazebo/test/check_thrusters.py
+@@ -81,15 +81,27 @@
+             publisher.publish(Float64(data=float(force)))
+ 
+     def stop_simulator(self):
+-        if self.launch is None or self.launch.poll() is not None:
++        if self.launch is None:
+             return
+-        self.send([0.0] * 8)
+-        self.launch.send_signal(signal.SIGINT)
+         try:
+-            self.launch.wait(timeout=8)
+-        except subprocess.TimeoutExpired:
+-            os.killpg(self.launch.pid, signal.SIGTERM)
+-            self.launch.wait(timeout=6)
++            if rclpy.ok():
++                self.send([0.0] * 8)
++        finally:
++            # Only our Popen(start_new_session=True) group, even on ROS shutdown.
++            for sig, grace in ((signal.SIGINT, 8), (signal.SIGTERM, 4), (signal.SIGKILL, 2)):
++                try:
++                    os.killpg(self.launch.pid, sig)
++                except ProcessLookupError:
++                    break
++                deadline = time.monotonic() + grace
++                while time.monotonic() < deadline:
++                    self.launch.poll()
++                    try:
++                        os.killpg(self.launch.pid, 0)
++                    except ProcessLookupError:
++                        return
++                    time.sleep(.1)
++            self.launch.wait(timeout=2)
+ 
+     def start_simulator(self):
+         self.samples.clear()
+@@ -216,10 +228,13 @@
+     test = ThrusterTest()
+     try:
+         test.run()
++    except KeyboardInterrupt:
++        pass
+     finally:
+         test.stop_simulator()
+         test.node.destroy_node()
+-        rclpy.shutdown()
++        if rclpy.ok():
++            rclpy.shutdown()
+ 
+ 
+ if __name__ == '__main__':

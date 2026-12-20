@@ -1,0 +1,30 @@
+{
+  "cmd": [
+    "/home/tri/rov2_ws/external/stock_fresh/build/sitl/bin/ardusub",
+    "--model",
+    "JSON:127.0.0.1",
+    "--home",
+    "-35.363262,149.165237,0,90",
+    "--defaults",
+    "/home/tri/rov2_ws/external/ardupilot/Tools/autotest/default_params/sub-6dof.parm,/home/tri/rov2_ws/src/rov2_gazebo/config/ardusub_gazebo.parm,/home/tri/rov2_ws/src/rov2_gazebo/config/freshwater.parm",
+    "--instance",
+    "41",
+    "--sim-port-out",
+    "9186",
+    "--serial0",
+    "udpclient:127.0.0.1:14786",
+    "--serial1",
+    "none",
+    "--serial2",
+    "none",
+    "--speedup",
+    "5"
+  ],
+  "sha": {
+    "external/stock_fresh/build/sitl/bin/ardusub": "160c3b33ed210812142c3c5c5e3fa9ca27b7a2d8bfb0b7d8f201d976c5173fca",
+    "external/ardupilot/Tools/autotest/default_params/sub-6dof.parm": "1e82c14242c7c386bf2dd6bfede0be887ee82f5277bd2d0d5c8055d019cf61d8",
+    "src/rov2_gazebo/config/ardusub_gazebo.parm": "21ab717169f6cd90b4c6018779650e20bfaf3ea3767b22bd988cf1d799c9465e",
+    "src/rov2_gazebo/config/freshwater.parm": "cb4775f3fcf0ff901a18a0d188d8cd48b50f352b6a2c63f785b88cbdc4a524fd",
+    "tools/final/pressure.py": "37176f23f956820ace876d7aefdb7af1d6dbd6dc7736db54a219373db264caac"
+  }
+}

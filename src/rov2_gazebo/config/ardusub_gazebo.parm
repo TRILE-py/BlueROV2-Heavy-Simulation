@@ -1,0 +1,20 @@
+# BlueROV2 Heavy reversible PWM calibration and a simulated water surface at z=0.
+FRAME_CONFIG 2
+MOT_PWM_MIN 1100
+MOT_PWM_MAX 1900
+SIM_BARO_RND 0
+SIM_BAR2_RND 0
+# Use MAVLink as pilot input. Suppress the synthetic RC pulse stream.
+SIM_RC_FAIL 1
+
+# BlueROV2 tilt servo on Aux 2, mounted in body frame.
+MNT1_TYPE 7
+MNT1_DEFLT_MODE 3
+MNT1_RC_RATE 30
+MNT1_PITCH_MIN -90
+MNT1_PITCH_MAX 90
+RC8_OPTION 213
+SERVO10_FUNCTION 7
+SERVO10_MIN 1100
+SERVO10_MAX 1900
+SERVO10_TRIM 1500

@@ -1,0 +1,15 @@
+{
+  "beam_full_angle_deg": 135,
+  "beam_full_intensity_angle_deg": 55,
+  "direct_gain": 2.8,
+  "scatter_gain": 0.2,
+  "shadow_bias_m": 0.09,
+  "lamps": [
+    {"name": "left_top",    "xyz_m": [0.248,  0.195,  0.105], "pitch_deg":  8, "yaw_deg":   9},
+    {"name": "left_mid",    "xyz_m": [0.248,  0.232,  0.024], "pitch_deg":  0, "yaw_deg":  13},
+    {"name": "left_bottom", "xyz_m": [0.248,  0.195, -0.061], "pitch_deg": -8, "yaw_deg":   6},
+    {"name": "right_top",   "xyz_m": [0.248, -0.195,  0.105], "pitch_deg":  8, "yaw_deg":  -9},
+    {"name": "right_mid",   "xyz_m": [0.248, -0.232,  0.024], "pitch_deg":  0, "yaw_deg": -13},
+    {"name": "right_bottom","xyz_m": [0.248, -0.195, -0.061], "pitch_deg": -8, "yaw_deg":  -6}
+  ]
+}

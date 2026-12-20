@@ -1,0 +1,69 @@
+<?xml version="1.0"?>
+<robot xmlns:xacro="http://www.ros.org/wiki/xacro">
+
+  <link name="base_link">
+    <inertial>
+      <origin xyz="0 0 -0.011" rpy="0 0 0"/>
+      <mass value="13.0"/>
+      <inertia ixx="0.26" ixy="0.0" ixz="0.0" iyy="0.23" iyz="0.0" izz="0.37"/>
+    </inertial>
+
+    <visual name="base_visual">
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <geometry>
+        <mesh filename="package://rov2_description/meshes/bluerov2_heavy.dae" scale="0.025 0.025 0.025"/>
+      </geometry>
+    </visual>
+
+    <collision name="base_collision">
+      <origin xyz="0 0 -0.02" rpy="0 0 0"/>
+      <geometry>
+        <box size="0.457 0.338 0.26"/>
+      </geometry>
+    </collision>
+  </link>
+
+  <!-- 1. PLUGIN NHẬN LỰC TỪ HYDRODYNAMICS NODE TÁC ĐỘNG LÊN ROBOT -->
+  <gazebo>
+    <plugin name="gazebo_ros_force" filename="libgazebo_ros_force.so">
+      <ros>
+        <namespace>/</namespace>
+        <remapping>gazebo_ros_force:=applied_force</remapping>
+      </ros>
+      <link_name>base_link</link_name>
+      <force_frame>link</force_frame>
+    </plugin>
+  </gazebo>
+  
+  <!-- 2. PLUGIN PHÁT ODOMETRY 3D CHO HYDRODYNAMICS NODE -->
+  <gazebo>
+    <plugin name="gazebo_ros_p3d" filename="libgazebo_ros_p3d.so">
+      <ros>
+        <namespace>/</namespace>
+      </ros>
+      <body_name>base_link</body_name>
+      <frame_name>world</frame_name>
+      <!-- Use a short feedback interval around the stiff water-surface transition. -->
+      <update_rate>500</update_rate>
+    </plugin>
+  </gazebo>
+
+  <!-- Phát trạng thái khớp cánh quạt cho robot_state_publisher. -->
+  <gazebo>
+    <plugin name="gazebo_ros_joint_state_publisher" filename="libgazebo_ros_joint_state_publisher.so">
+      <ros>
+        <remapping>~/out:=joint_states</remapping>
+      </ros>
+      <update_rate>30</update_rate>
+      <joint_name>thruster1_joint</joint_name>
+      <joint_name>thruster2_joint</joint_name>
+      <joint_name>thruster3_joint</joint_name>
+      <joint_name>thruster4_joint</joint_name>
+      <joint_name>thruster5_joint</joint_name>
+      <joint_name>thruster6_joint</joint_name>
+      <joint_name>thruster7_joint</joint_name>
+      <joint_name>thruster8_joint</joint_name>
+    </plugin>
+  </gazebo>
+
+</robot>

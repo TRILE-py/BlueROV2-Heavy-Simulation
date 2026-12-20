@@ -1,0 +1,13 @@
+diff --git a/libraries/AP_Baro/AP_Baro_SITL.cpp b/libraries/AP_Baro/AP_Baro_SITL.cpp
+index 76f9554c..60a38dde 100644
+--- a/libraries/AP_Baro/AP_Baro_SITL.cpp
++++ b/libraries/AP_Baro/AP_Baro_SITL.cpp
+@@ -135,7 +135,7 @@ void AP_Baro_SITL::_timer()
+ #else
+     float rho, delta, theta;
+     AP_Baro::SimpleUnderWaterAtmosphere(-sim_alt * 0.001f, rho, delta, theta);
+-    float p = SSL_AIR_PRESSURE * delta;
++    float p = SSL_AIR_PRESSURE - 9810.0f * sim_alt; // ROV2 freshwater, z up [m], pressure [Pa]
+     float T = KELVIN_TO_C(SSL_AIR_TEMPERATURE * theta);
+ #endif
+ 

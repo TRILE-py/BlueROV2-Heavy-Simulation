@@ -1,0 +1,5 @@
+# Native Lights1 output, PWM range of the six daisy-chained Lumen units.
+SERVO9_FUNCTION 181
+SERVO9_MIN 1100
+SERVO9_MAX 1900
+SERVO9_TRIM 1500

@@ -1,0 +1,44 @@
+<?xml version="1.0"?>
+<robot xmlns:xacro="http://www.ros.org/wiki/xacro">
+
+  <!-- ================================================= -->
+  <!-- BlueRobotics T200 propeller -->
+  <!-- ================================================= -->
+
+  <xacro:macro name="thruster"
+               params="name xyz rpy axis prop_mesh">
+
+    <link name="${name}">
+
+      <!-- The hull mass includes the fixed housings. These links represent the rotating propellers. -->
+      <inertial>
+        <origin xyz="0 0 0" rpy="0 0 0"/>
+        <mass value="0.002"/>
+        <inertia
+          ixx="0.000003" ixy="0.0" ixz="0.0"
+          iyy="0.000003" iyz="0.0"
+          izz="0.000003"/>
+      </inertial>
+
+      <visual name="${name}_visual">
+        <origin xyz="0 0 0" rpy="0 0 0"/>
+        <geometry>
+          <mesh filename="package://rov2_description/meshes/${prop_mesh}"/>
+        </geometry>
+      </visual>
+
+    </link>
+
+    <!-- Axis is expressed in the propeller link frame. -->
+    <joint name="${name}_joint" type="continuous">
+      <parent link="base_link"/>
+      <child link="${name}"/>
+      <origin xyz="${xyz}" rpy="${rpy}"/>
+      <axis xyz="${axis}"/>
+      <!-- Đảm bảo ma sát khớp = 0 để cánh quạt quay tự do -->
+      <dynamics damping="0.001" friction="0.0"/>
+    </joint>
+
+  </xacro:macro>
+
+</robot>

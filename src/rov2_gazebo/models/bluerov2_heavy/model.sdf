@@ -1,0 +1,443 @@
+<?xml version="1.0"?>
+<sdf version="1.10">
+  <model name="bluerov2_heavy" canonical_link="base_link">
+    <link name="base_link">
+      <inertial>
+        <pose>0 0 -0.011 0 0 0</pose>
+        <mass>13.0</mass>
+        <inertia>
+          <ixx>0.26</ixx>
+          <ixy>0.0</ixy>
+          <ixz>0.0</ixz>
+          <iyy>0.23</iyy>
+          <iyz>0.0</iyz>
+          <izz>0.37</izz>
+        </inertia>
+        <!-- Assumed diagonal fluid inertia about the configured hull inertial frame.
+             DART integrates it and its Coriolis terms; the plugin supplies damping. -->
+        <fluid_added_mass>
+          <xx>2.0</xx>
+          <yy>4.0</yy>
+          <zz>5.0</zz>
+          <pp>0.08</pp>
+          <qq>0.10</qq>
+          <rr>0.12</rr>
+        </fluid_added_mass>
+      </inertial>
+      <visual name="base_link_visual">
+        <geometry>
+          <mesh>
+            <uri>model://rov2_description/meshes/bluerov2_heavy.dae</uri>
+            <scale>0.025 0.025 0.025</scale>
+          </mesh>
+        </geometry>
+      </visual>
+      <!-- The box represents 13.2 L displaced water. It approximates collision geometry near the surface. -->
+      <collision name="displacement">
+        <pose>0.0 0.0 0.02 0 0 0</pose>
+        <geometry>
+          <box>
+            <size>0.457 0.575 0.05023309</size>
+          </box>
+        </geometry>
+      </collision>
+    </link>
+    <link name="thruster1">
+      <pose relative_to="base_link">0.14 -0.092 0 -1.571 1.571 0.785</pose>
+      <inertial>
+        <pose>0 0 0 0 0 0</pose>
+        <mass>0.002</mass>
+        <inertia>
+          <ixx>0.000003</ixx>
+          <ixy>0.0</ixy>
+          <ixz>0.0</ixz>
+          <iyy>0.000003</iyy>
+          <iyz>0.0</iyz>
+          <izz>0.000003</izz>
+        </inertia>
+      </inertial>
+      <visual name="thruster1_visual">
+        <geometry>
+          <mesh>
+            <uri>model://rov2_description/meshes/t200_ccw_prop.dae</uri>
+          </mesh>
+        </geometry>
+      </visual>
+    </link>
+    <link name="thruster2">
+      <pose relative_to="base_link">0.14 0.092 0 -1.571 1.571 -0.785</pose>
+      <inertial>
+        <pose>0 0 0 0 0 0</pose>
+        <mass>0.002</mass>
+        <inertia>
+          <ixx>0.000003</ixx>
+          <ixy>0.0</ixy>
+          <ixz>0.0</ixz>
+          <iyy>0.000003</iyy>
+          <iyz>0.0</iyz>
+          <izz>0.000003</izz>
+        </inertia>
+      </inertial>
+      <visual name="thruster2_visual">
+        <geometry>
+          <mesh>
+            <uri>model://rov2_description/meshes/t200_ccw_prop.dae</uri>
+          </mesh>
+        </geometry>
+      </visual>
+    </link>
+    <link name="thruster3">
+      <pose relative_to="base_link">-0.14 -0.102 0 -1.571 1.571 2.356</pose>
+      <inertial>
+        <pose>0 0 0 0 0 0</pose>
+        <mass>0.002</mass>
+        <inertia>
+          <ixx>0.000003</ixx>
+          <ixy>0.0</ixy>
+          <ixz>0.0</ixz>
+          <iyy>0.000003</iyy>
+          <iyz>0.0</iyz>
+          <izz>0.000003</izz>
+        </inertia>
+      </inertial>
+      <visual name="thruster3_visual">
+        <geometry>
+          <mesh>
+            <uri>model://rov2_description/meshes/t200_cw_prop.dae</uri>
+          </mesh>
+        </geometry>
+      </visual>
+    </link>
+    <link name="thruster4">
+      <pose relative_to="base_link">-0.14 0.102 0 -1.571 1.571 -2.356</pose>
+      <inertial>
+        <pose>0 0 0 0 0 0</pose>
+        <mass>0.002</mass>
+        <inertia>
+          <ixx>0.000003</ixx>
+          <ixy>0.0</ixy>
+          <ixz>0.0</ixz>
+          <iyy>0.000003</iyy>
+          <iyz>0.0</iyz>
+          <izz>0.000003</izz>
+        </inertia>
+      </inertial>
+      <visual name="thruster4_visual">
+        <geometry>
+          <mesh>
+            <uri>model://rov2_description/meshes/t200_cw_prop.dae</uri>
+          </mesh>
+        </geometry>
+      </visual>
+    </link>
+    <link name="thruster5">
+      <pose relative_to="base_link">0.118 -0.215 0.064 -1.571 0 0</pose>
+      <inertial>
+        <pose>0 0 0 0 0 0</pose>
+        <mass>0.002</mass>
+        <inertia>
+          <ixx>0.000003</ixx>
+          <ixy>0.0</ixy>
+          <ixz>0.0</ixz>
+          <iyy>0.000003</iyy>
+          <iyz>0.0</iyz>
+          <izz>0.000003</izz>
+        </inertia>
+      </inertial>
+      <visual name="thruster5_visual">
+        <geometry>
+          <mesh>
+            <uri>model://rov2_description/meshes/t200_ccw_prop.dae</uri>
+          </mesh>
+        </geometry>
+      </visual>
+    </link>
+    <link name="thruster6">
+      <pose relative_to="base_link">0.118 0.215 0.064 1.571 0 0</pose>
+      <inertial>
+        <pose>0 0 0 0 0 0</pose>
+        <mass>0.002</mass>
+        <inertia>
+          <ixx>0.000003</ixx>
+          <ixy>0.0</ixy>
+          <ixz>0.0</ixz>
+          <iyy>0.000003</iyy>
+          <iyz>0.0</iyz>
+          <izz>0.000003</izz>
+        </inertia>
+      </inertial>
+      <visual name="thruster6_visual">
+        <geometry>
+          <mesh>
+            <uri>model://rov2_description/meshes/t200_cw_prop.dae</uri>
+          </mesh>
+        </geometry>
+      </visual>
+    </link>
+    <link name="thruster7">
+      <pose relative_to="base_link">-0.118 -0.215 0.064 1.571 0 0</pose>
+      <inertial>
+        <pose>0 0 0 0 0 0</pose>
+        <mass>0.002</mass>
+        <inertia>
+          <ixx>0.000003</ixx>
+          <ixy>0.0</ixy>
+          <ixz>0.0</ixz>
+          <iyy>0.000003</iyy>
+          <iyz>0.0</iyz>
+          <izz>0.000003</izz>
+        </inertia>
+      </inertial>
+      <visual name="thruster7_visual">
+        <geometry>
+          <mesh>
+            <uri>model://rov2_description/meshes/t200_cw_prop.dae</uri>
+          </mesh>
+        </geometry>
+      </visual>
+    </link>
+    <link name="thruster8">
+      <pose relative_to="base_link">-0.118 0.215 0.064 -1.571 0 0</pose>
+      <inertial>
+        <pose>0 0 0 0 0 0</pose>
+        <mass>0.002</mass>
+        <inertia>
+          <ixx>0.000003</ixx>
+          <ixy>0.0</ixy>
+          <ixz>0.0</ixz>
+          <iyy>0.000003</iyy>
+          <iyz>0.0</iyz>
+          <izz>0.000003</izz>
+        </inertia>
+      </inertial>
+      <visual name="thruster8_visual">
+        <geometry>
+          <mesh>
+            <uri>model://rov2_description/meshes/t200_ccw_prop.dae</uri>
+          </mesh>
+        </geometry>
+      </visual>
+    </link>
+    <joint name="thruster1_joint" type="revolute">
+      <parent>base_link</parent>
+      <child>thruster1</child>
+      <axis>
+        <xyz>-0.000203673 -0.999999960 0.000194490</xyz>
+        <limit>
+          <lower>-inf</lower>
+          <upper>inf</upper>
+        </limit>
+        <dynamics>
+          <damping>0.001</damping>
+        </dynamics>
+      </axis>
+    </joint>
+    <joint name="thruster2_joint" type="revolute">
+      <parent>base_link</parent>
+      <child>thruster2</child>
+      <axis>
+        <xyz>-0.000203673 -0.999999798 -0.000601837</xyz>
+        <limit>
+          <lower>-inf</lower>
+          <upper>inf</upper>
+        </limit>
+        <dynamics>
+          <damping>0.001</damping>
+        </dynamics>
+      </axis>
+    </joint>
+    <joint name="thruster3_joint" type="revolute">
+      <parent>base_link</parent>
+      <child>thruster3</child>
+      <axis>
+        <xyz>-0.000203673 -0.999999979 -0.000009183</xyz>
+        <limit>
+          <lower>-inf</lower>
+          <upper>inf</upper>
+        </limit>
+        <dynamics>
+          <damping>0.001</damping>
+        </dynamics>
+      </axis>
+    </joint>
+    <joint name="thruster4_joint" type="revolute">
+      <parent>base_link</parent>
+      <child>thruster4</child>
+      <axis>
+        <xyz>-0.000203673 -0.999999900 -0.000398163</xyz>
+        <limit>
+          <lower>-inf</lower>
+          <upper>inf</upper>
+        </limit>
+        <dynamics>
+          <damping>0.001</damping>
+        </dynamics>
+      </axis>
+    </joint>
+    <joint name="thruster5_joint" type="revolute">
+      <parent>base_link</parent>
+      <child>thruster5</child>
+      <axis>
+        <xyz>0 -0.999999979 -0.000203673</xyz>
+        <limit>
+          <lower>-inf</lower>
+          <upper>inf</upper>
+        </limit>
+        <dynamics>
+          <damping>0.001</damping>
+        </dynamics>
+      </axis>
+    </joint>
+    <joint name="thruster6_joint" type="revolute">
+      <parent>base_link</parent>
+      <child>thruster6</child>
+      <axis>
+        <xyz>0 0.999999979 -0.000203673</xyz>
+        <limit>
+          <lower>-inf</lower>
+          <upper>inf</upper>
+        </limit>
+        <dynamics>
+          <damping>0.001</damping>
+        </dynamics>
+      </axis>
+    </joint>
+    <joint name="thruster7_joint" type="revolute">
+      <parent>base_link</parent>
+      <child>thruster7</child>
+      <axis>
+        <xyz>0 0.999999979 -0.000203673</xyz>
+        <limit>
+          <lower>-inf</lower>
+          <upper>inf</upper>
+        </limit>
+        <dynamics>
+          <damping>0.001</damping>
+        </dynamics>
+      </axis>
+    </joint>
+    <joint name="thruster8_joint" type="revolute">
+      <parent>base_link</parent>
+      <child>thruster8</child>
+      <axis>
+        <xyz>0 -0.999999979 -0.000203673</xyz>
+        <limit>
+          <lower>-inf</lower>
+          <upper>inf</upper>
+        </limit>
+        <dynamics>
+          <damping>0.001</damping>
+        </dynamics>
+      </axis>
+    </joint>
+    <plugin filename="librov2_buoyancy_metadata.so" name="rov2::BuoyancyMetadata"/>
+    <!-- T200 nominal 16 V bounds. Coefficient sets approximate visual RPM and spin sign. -->
+    <plugin filename="gz-sim-thruster-system" name="gz::sim::systems::Thruster">
+      <joint_name>thruster1_joint</joint_name>
+      <propeller_diameter>0.076</propeller_diameter>
+      <fluid_density>1000.0</fluid_density>
+      <thrust_coefficient>0.0113</thrust_coefficient>
+      <min_thrust_cmd>-40.21</min_thrust_cmd>
+      <max_thrust_cmd>51.48</max_thrust_cmd>
+      <deadband>0.196</deadband>
+      <velocity_control>true</velocity_control>
+    </plugin>
+    <plugin filename="gz-sim-thruster-system" name="gz::sim::systems::Thruster">
+      <joint_name>thruster2_joint</joint_name>
+      <propeller_diameter>0.076</propeller_diameter>
+      <fluid_density>1000.0</fluid_density>
+      <thrust_coefficient>0.0113</thrust_coefficient>
+      <min_thrust_cmd>-40.21</min_thrust_cmd>
+      <max_thrust_cmd>51.48</max_thrust_cmd>
+      <deadband>0.196</deadband>
+      <velocity_control>true</velocity_control>
+    </plugin>
+    <plugin filename="gz-sim-thruster-system" name="gz::sim::systems::Thruster">
+      <joint_name>thruster3_joint</joint_name>
+      <propeller_diameter>0.076</propeller_diameter>
+      <fluid_density>1000.0</fluid_density>
+      <thrust_coefficient>-0.0113</thrust_coefficient>
+      <min_thrust_cmd>-40.21</min_thrust_cmd>
+      <max_thrust_cmd>51.48</max_thrust_cmd>
+      <deadband>0.196</deadband>
+      <velocity_control>true</velocity_control>
+    </plugin>
+    <plugin filename="gz-sim-thruster-system" name="gz::sim::systems::Thruster">
+      <joint_name>thruster4_joint</joint_name>
+      <propeller_diameter>0.076</propeller_diameter>
+      <fluid_density>1000.0</fluid_density>
+      <thrust_coefficient>-0.0113</thrust_coefficient>
+      <min_thrust_cmd>-40.21</min_thrust_cmd>
+      <max_thrust_cmd>51.48</max_thrust_cmd>
+      <deadband>0.196</deadband>
+      <velocity_control>true</velocity_control>
+    </plugin>
+    <plugin filename="gz-sim-thruster-system" name="gz::sim::systems::Thruster">
+      <joint_name>thruster5_joint</joint_name>
+      <propeller_diameter>0.076</propeller_diameter>
+      <fluid_density>1000.0</fluid_density>
+      <thrust_coefficient>0.0113</thrust_coefficient>
+      <min_thrust_cmd>-40.21</min_thrust_cmd>
+      <max_thrust_cmd>51.48</max_thrust_cmd>
+      <deadband>0.196</deadband>
+      <velocity_control>true</velocity_control>
+    </plugin>
+    <plugin filename="gz-sim-thruster-system" name="gz::sim::systems::Thruster">
+      <joint_name>thruster6_joint</joint_name>
+      <propeller_diameter>0.076</propeller_diameter>
+      <fluid_density>1000.0</fluid_density>
+      <thrust_coefficient>-0.0113</thrust_coefficient>
+      <min_thrust_cmd>-40.21</min_thrust_cmd>
+      <max_thrust_cmd>51.48</max_thrust_cmd>
+      <deadband>0.196</deadband>
+      <velocity_control>true</velocity_control>
+    </plugin>
+    <plugin filename="gz-sim-thruster-system" name="gz::sim::systems::Thruster">
+      <joint_name>thruster7_joint</joint_name>
+      <propeller_diameter>0.076</propeller_diameter>
+      <fluid_density>1000.0</fluid_density>
+      <thrust_coefficient>-0.0113</thrust_coefficient>
+      <min_thrust_cmd>-40.21</min_thrust_cmd>
+      <max_thrust_cmd>51.48</max_thrust_cmd>
+      <deadband>0.196</deadband>
+      <velocity_control>true</velocity_control>
+    </plugin>
+    <plugin filename="gz-sim-thruster-system" name="gz::sim::systems::Thruster">
+      <joint_name>thruster8_joint</joint_name>
+      <propeller_diameter>0.076</propeller_diameter>
+      <fluid_density>1000.0</fluid_density>
+      <thrust_coefficient>0.0113</thrust_coefficient>
+      <min_thrust_cmd>-40.21</min_thrust_cmd>
+      <max_thrust_cmd>51.48</max_thrust_cmd>
+      <deadband>0.196</deadband>
+      <velocity_control>true</velocity_control>
+    </plugin>
+    <plugin filename="gz-sim-hydrodynamics-system" name="gz::sim::systems::Hydrodynamics">
+      <link_name>base_link</link_name>
+      <water_density>1000.0</water_density>
+      <disable_added_mass>true</disable_added_mass>
+      <disable_coriolis>true</disable_coriolis>
+      <xU>-5.0</xU>
+      <yV>-8.0</yV>
+      <zW>-5.0</zW>
+      <xUabsU>-8.0</xUabsU>
+      <yVabsV>-12.0</yVabsV>
+      <zWabsW>-8.0</zWabsW>
+      <kP>-1.0</kP>
+      <mQ>-1.0</mQ>
+      <nR>-2.0</nR>
+      <kPabsP>-0.30</kPabsP>
+      <mQabsQ>-0.35</mQabsQ>
+      <nRabsR>-0.45</nRabsR>
+    </plugin>
+    <plugin filename="gz-sim-odometry-publisher-system" name="gz::sim::systems::OdometryPublisher">
+      <dimensions>3</dimensions>
+      <robot_base_frame>base_link</robot_base_frame>
+      <odom_frame>world</odom_frame>
+      <odom_publish_frequency>50</odom_publish_frequency>
+    </plugin>
+    <plugin filename="gz-sim-joint-state-publisher-system" name="gz::sim::systems::JointStatePublisher">
+      <topic>/rov2/joint_states</topic>
+    </plugin>
+  </model>
+</sdf>

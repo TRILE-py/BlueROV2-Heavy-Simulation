@@ -1,0 +1,6 @@
+/rov2_turbidity:
+  ros__parameters:
+    # Provisional Cầu Mới coefficients in RGB order. Calibrate independently.
+    attenuation_per_ntu: [0.0038, 0.0023, 0.0031]  # m^-1 NTU^-1
+    backscatter_per_ntu: [0.0031, 0.0024, 0.0030]  # m^-1 NTU^-1
+    backscatter_linear_rgb: [0.19, 0.24, 0.13]    # linear light, 0–1

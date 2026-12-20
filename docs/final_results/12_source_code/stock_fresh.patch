@@ -1,0 +1,53 @@
+diff --git a/ArduSub/AP_Arming_Sub.cpp b/ArduSub/AP_Arming_Sub.cpp
+index 517ef25..89731ad 100644
+--- a/ArduSub/AP_Arming_Sub.cpp
++++ b/ArduSub/AP_Arming_Sub.cpp
+@@ -1,5 +1,6 @@
+ #include "AP_Arming_Sub.h"
+ #include "Sub.h"
++#include <AP_VisualOdom/AP_VisualOdom.h>
+ 
+ bool AP_Arming_Sub::rc_calibration_checks(bool display_failure)
+ {
+@@ -38,6 +39,28 @@ bool AP_Arming_Sub::pre_arm_checks(bool display_failure)
+         return false;
+     }
+ 
++#if CONFIG_HAL_BOARD == HAL_BOARD_SITL && HAL_NAVEKF3_AVAILABLE
++    // Gazebo's simulation clock can advance slowly during renderer startup.
++    // Wait for the heading used by the controller before allowing motor output.
++    const AP_AHRS &ahrs = AP::ahrs();
++    if (ahrs.configured_ekf_type() == AP_AHRS::EKFType::THREE &&
++        !ahrs.EKF3.yawAlignmentComplete()) {
++        check_failed(display_failure, "Waiting for EKF3 yaw alignment");
++        return false;
++    }
++#if HAL_VISUALODOM_ENABLED
++    // The DVL bridge supplies the origin for declination and position hold.
++    const AP_VisualOdom *visual_odom = AP::visualodom();
++    Location origin;
++    if (ahrs.configured_ekf_type() == AP_AHRS::EKFType::THREE &&
++        visual_odom != nullptr && visual_odom->enabled() &&
++        !ahrs.EKF3.getOriginLLH(origin)) {
++        check_failed(display_failure, "Waiting for EKF3 origin");
++        return false;
++    }
++#endif
++#endif
++
+     // don't allow arming unless there is a disarm button configured
+     if (!has_disarm_function()) {
+         check_failed(display_failure, "Must assign a disarm or arm_toggle button or disarm aux function");
+diff --git a/libraries/AP_Baro/AP_Baro_SITL.cpp b/libraries/AP_Baro/AP_Baro_SITL.cpp
+index cd91463..c0775ac 100644
+--- a/libraries/AP_Baro/AP_Baro_SITL.cpp
++++ b/libraries/AP_Baro/AP_Baro_SITL.cpp
+@@ -125,7 +125,7 @@ void AP_Baro_SITL::_timer()
+ #else
+     float rho, delta, theta;
+     AP_Baro::SimpleUnderWaterAtmosphere(-sim_alt * 0.001f, rho, delta, theta);
+-    float p = SSL_AIR_PRESSURE * delta;
++    float p = SSL_AIR_PRESSURE - 9810.0f * sim_alt; // ROV2 freshwater, z up [m], pressure [Pa]
+     float T = KELVIN_TO_C(SSL_AIR_TEMPERATURE * theta);
+ #endif
+ 

@@ -1,0 +1,78 @@
+<?xml version="1.0"?>
+<robot xmlns:xacro="http://www.ros.org/wiki/xacro" name="bluerov2_heavy">
+
+  <!-- BẮT BUỘC PHẢI CÓ DÒNG NÀY ĐỂ NHẬN PLUGIN GAZEBO TỪ BASE.XACRO -->
+  <xacro:include filename="base.xacro"/>
+
+  <!-- Include thruster macro -->
+  <xacro:include filename="thruster.xacro"/>
+
+  <!-- ================================================= -->
+  <!-- 8 THRUSTERS - BlueROV2 Heavy Standard -->
+  <!-- ================================================= -->
+
+  <!-- Thruster 1 -->
+  <xacro:thruster
+    name="thruster1"
+    xyz="0.14 -0.092 0"
+    rpy="-1.571 1.571 0.785"
+    axis="-0.000203673 -0.999999960 0.000194490"
+    prop_mesh="t200_ccw_prop.dae"/>
+
+  <!-- Thruster 2 -->
+  <xacro:thruster
+    name="thruster2"
+    xyz="0.14 0.092 0"
+    rpy="-1.571 1.571 -0.785"
+    axis="-0.000203673 -0.999999798 -0.000601837"
+    prop_mesh="t200_ccw_prop.dae"/>
+
+  <!-- Thruster 3 -->
+  <xacro:thruster
+    name="thruster3"
+    xyz="-0.14 -0.102 0"
+    rpy="-1.571 1.571 2.356"
+    axis="-0.000203673 -0.999999979 -0.000009183"
+    prop_mesh="t200_cw_prop.dae"/>
+
+  <!-- Thruster 4 -->
+  <xacro:thruster
+    name="thruster4"
+    xyz="-0.14 0.102 0"
+    rpy="-1.571 1.571 -2.356"
+    axis="-0.000203673 -0.999999900 -0.000398163"
+    prop_mesh="t200_cw_prop.dae"/>
+
+  <!-- Thruster 5 -->
+  <xacro:thruster
+    name="thruster5"
+    xyz="0.118 -0.215 0.064"
+    rpy="-1.571 0 0"
+    axis="0 -0.999999979 -0.000203673"
+    prop_mesh="t200_ccw_prop.dae"/>
+
+  <!-- Thruster 6 -->
+  <xacro:thruster
+    name="thruster6"
+    xyz="0.118 0.215 0.064"
+    rpy="1.571 0 0"
+    axis="0 0.999999979 -0.000203673"
+    prop_mesh="t200_cw_prop.dae"/>
+
+  <!-- Thruster 7 -->
+  <xacro:thruster
+    name="thruster7"
+    xyz="-0.118 -0.215 0.064"
+    rpy="1.571 0 0"
+    axis="0 0.999999979 -0.000203673"
+    prop_mesh="t200_cw_prop.dae"/>
+
+  <!-- Thruster 8 -->
+  <xacro:thruster
+    name="thruster8"
+    xyz="-0.118 0.215 0.064"
+    rpy="-1.571 0 0"
+    axis="0 -0.999999979 -0.000203673"
+    prop_mesh="t200_ccw_prop.dae"/>
+
+</robot>

@@ -1,0 +1,276 @@
+diff --git a/src/ArduPilotPlugin.cc b/src/ArduPilotPlugin.cc
+index 0246604..1cccd5d 100755
+--- a/src/ArduPilotPlugin.cc
++++ b/src/ArduPilotPlugin.cc
+@@ -116,6 +116,7 @@ class Control
+ 
+   /// \brief Use force controller
+   public: bool useForce = true;
++  public: bool auxiliaryCommand = false;
+ 
+   /// \brief The name of the joint being controlled
+   public: std::string jointName;
+@@ -129,6 +130,9 @@ class Control
+   /// \brief A multiplier to scale the raw input command
+   public: double multiplier = 1.0;
+ 
++  public: double lastPublishedThrust = 0.0;
++  public: std::chrono::steady_clock::time_point lastThrustPublish{};
++
+   /// \brief An offset to shift the zero-point of the raw input command
+   public: double offset = 0.0;
+ 
+@@ -245,6 +249,11 @@ class gz::sim::systems::ArduPilotPluginPrivate
+   /// \brief Set true to enforce lock-step simulation
+   public: bool isLockStep{false};
+ 
++  // Optional reversible T200 actuator interface for the BlueROV2 Heavy.
++  public: bool rov2T200{false};
++  public: bool requireNeutral{true};
++  public: std::chrono::steady_clock::time_point lastFreshPacket{};
++
+   /// \brief Set true to prevent SITL from trying to sync with wall-time
+   public: bool isNoTimeSync{true};
+ 
+@@ -402,6 +411,20 @@ gz::sim::systems::ArduPilotPlugin::~ArduPilotPlugin()
+ void gz::sim::systems::ArduPilotPlugin::Reset(const UpdateInfo &/*_info*/,
+                                               EntityComponentManager &_ecm)
+ {
++  if (this->dataPtr->rov2T200)
++  {
++    this->dataPtr->lastControllerUpdateTime = {};
++    this->dataPtr->lastServoPacketRecvTime = {};
++    this->dataPtr->lastFreshPacket = {};
++    this->dataPtr->requireNeutral = true;
++    this->ResetPIDs();
++    this->ApplyMotorForces(0, _ecm);
++  }
++
++  if (this->dataPtr->imuLink == gz::sim::kNullEntity)
++  {
++    return;
++  }
+   if (!_ecm.EntityHasComponentType(this->dataPtr->imuLink,
+       components::WorldPose::typeId))
+   {
+@@ -418,6 +441,10 @@ void gz::sim::systems::ArduPilotPlugin::Reset(const UpdateInfo &/*_info*/,
+   // update velocity PID for controls and apply force to joint
+   for (size_t i = 0; i < this->dataPtr->controls.size(); ++i)
+   {
++    if (this->dataPtr->controls[i].auxiliaryCommand)
++    {
++      continue;
++    }
+     gz::sim::components::JointForceCmd* jfcComp = nullptr;
+     gz::sim::components::JointVelocityCmd* jvcComp = nullptr;
+     if (this->dataPtr->controls[i].useForce ||
+@@ -517,6 +544,7 @@ void gz::sim::systems::ArduPilotPlugin::Configure(
+   // Enforce lock-step simulation (has default: false)
+   this->dataPtr->isLockStep =
+     sdfClone->Get("lock_step", this->dataPtr->isLockStep).first;
++  this->dataPtr->rov2T200 = sdfClone->Get("rov2_t200", false).first;
+ 
+   // Prevent SITL attempting time-sync (has default: true)
+   this->dataPtr->isNoTimeSync =
+@@ -608,26 +636,33 @@ void gz::sim::systems::ArduPilotPlugin::LoadControlChannels(
+       control.useForce = controlSDF->Get<bool>("useForce");
+     }
+ 
+-    if (controlSDF->HasElement("jointName"))
+-    {
+-      control.jointName = controlSDF->Get<std::string>("jointName");
+-    }
+-    else
++    control.auxiliaryCommand = control.type == "COMMAND" &&
++        controlSDF->Get("rov2_aux_command", false).first;
++    control.joint = gz::sim::kNullEntity;
++    if (!control.auxiliaryCommand)
+     {
+-      gzerr << "[" << this->dataPtr->modelName << "] "
+-            << "Please specify a jointName,"
+-            << " where the control channel is attached.\n";
+-    }
++      if (controlSDF->HasElement("jointName"))
++      {
++        control.jointName = controlSDF->Get<std::string>("jointName");
++      }
++      else
++      {
++        gzerr << "[" << this->dataPtr->modelName << "] "
++              << "Please specify a jointName,"
++              << " where the control channel is attached.\n";
++      }
++
++      // Get the pointer to the joint.
++      control.joint = JointByName(_ecm,
++          this->dataPtr->model.Entity(), control.jointName);
++      if (control.joint == gz::sim::kNullEntity)
++      {
++        gzerr << "[" << this->dataPtr->modelName << "] "
++              << "Couldn't find specified joint ["
++              << control.jointName << "]. This plugin will not run.\n";
++        return;
++      }
+ 
+-    // Get the pointer to the joint.
+-    control.joint = JointByName(_ecm,
+-        this->dataPtr->model.Entity(), control.jointName);
+-    if (control.joint == gz::sim::kNullEntity)
+-    {
+-      gzerr << "[" << this->dataPtr->modelName << "] "
+-            << "Couldn't find specified joint ["
+-            << control.jointName << "]. This plugin will not run.\n";
+-      return;
+     }
+ 
+     // set up publisher if relaying the command
+@@ -1206,6 +1241,13 @@ void gz::sim::systems::ArduPilotPlugin::PreUpdate(
+         if (!_info.paused && _info.simTime >
+             this->dataPtr->lastControllerUpdateTime)
+         {
++            if (this->dataPtr->rov2T200 &&
++                std::chrono::steady_clock::now() - this->dataPtr->lastFreshPacket >
++                    std::chrono::milliseconds(250))
++            {
++                this->dataPtr->requireNeutral = true;
++                this->ResetPIDs();
++            }
+             if (this->dataPtr->isLockStep)
+             {
+                 while (!this->ReceiveServoPacket() &&
+@@ -1224,7 +1266,7 @@ void gz::sim::systems::ArduPilotPlugin::PreUpdate(
+                 this->dataPtr->lastServoPacketRecvTime = _info.simTime;
+             }
+ 
+-            if (this->dataPtr->arduPilotOnline)
++            if (this->dataPtr->arduPilotOnline || this->dataPtr->rov2T200)
+             {
+                 double dt =
+                     std::chrono::duration_cast<std::chrono::duration<double> >(
+@@ -1313,7 +1355,10 @@ void gz::sim::systems::ArduPilotPlugin::ApplyMotorForces(
+   for (size_t i = 0; i < this->dataPtr->controls.size(); ++i)
+   {
+     // skip servo output while not ready
+-    if (!this->dataPtr->controls[i].outputReady)
++    const bool t200Command = this->dataPtr->rov2T200 &&
++        this->dataPtr->controls[i].type == "COMMAND" &&
++        !this->dataPtr->controls[i].auxiliaryCommand;
++    if (!this->dataPtr->controls[i].outputReady && !t200Command)
+     {
+       continue;
+     }
+@@ -1322,7 +1367,29 @@ void gz::sim::systems::ArduPilotPlugin::ApplyMotorForces(
+     if (this->dataPtr->controls[i].type == "COMMAND")
+     {
+       msgs::Double cmd;
+-      cmd.set_data(this->dataPtr->controls[i].cmd);
++      const double normalized = this->dataPtr->controls[i].cmd;
++      if (t200Command)
++      {
++        // Existing Gazebo Thruster applies deadband, force and visual RPM.
++        constexpr double forwardNewton = 51.48;
++        constexpr double reverseNewton = 40.21;
++        const double thrust = this->dataPtr->requireNeutral ? 0.0 :
++            normalized * (normalized < 0 ? reverseNewton : forwardNewton);
++        auto &control = this->dataPtr->controls[i];
++        const auto now = std::chrono::steady_clock::now();
++        if (thrust == control.lastPublishedThrust &&
++            now - control.lastThrustPublish < std::chrono::milliseconds(20))
++        {
++          continue;
++        }
++        control.lastPublishedThrust = thrust;
++        control.lastThrustPublish = now;
++        cmd.set_data(thrust);
++      }
++      else
++      {
++        cmd.set_data(normalized);
++      }
+       this->dataPtr->controls[i].pub.Publish(cmd);
+       continue;
+     }
+@@ -1493,11 +1560,11 @@ bool gz::sim::systems::ArduPilotPlugin::ReceiveServoPacket()
+     uint16_t pkt_magic{0};
+     uint16_t pkt_frame_rate{0};
+     uint32_t pkt_frame_count{0};
+-    std::array<uint16_t, 32> pkt_pwm;
++    std::array<uint16_t, 32> pkt_pwm{};
+     ssize_t recvSize{-1};
+     if (this->dataPtr->have32Channels)
+     {
+-      servo_packet_32 pkt;
++      servo_packet_32 pkt{};
+       recvSize = getServoPacket(
+           this->dataPtr->sock,
+           this->dataPtr->fcu_address,
+@@ -1512,7 +1579,7 @@ bool gz::sim::systems::ArduPilotPlugin::ReceiveServoPacket()
+     }
+     else
+     {
+-      servo_packet_16 pkt;
++      servo_packet_16 pkt{};
+       recvSize = getServoPacket(
+           this->dataPtr->sock,
+           this->dataPtr->fcu_address,
+@@ -1544,6 +1611,10 @@ bool gz::sim::systems::ArduPilotPlugin::ReceiveServoPacket()
+                 else
+                 {
+                     this->dataPtr->arduPilotOnline = false;
++                    if (this->dataPtr->rov2T200)
++                    {
++                      this->dataPtr->requireNeutral = true;
++                    }
+                     gzwarn << "[" << this->dataPtr->modelName << "] "
+                         << "Broken ArduPilot connection,"
+                         << " resetting motor control.\n";
+@@ -1603,6 +1674,10 @@ bool gz::sim::systems::ArduPilotPlugin::ReceiveServoPacket()
+     // check for controller reset
+     if (wasOnline && pkt_frame_count < this->dataPtr->fcu_frame_count)
+     {
++        if (this->dataPtr->rov2T200)
++        {
++            this->dataPtr->requireNeutral = true;
++        }
+         // nothing to re-initialise: the frame count and FCU address are
+         // updated from this packet, and its PWM replaces the motor commands
+         gzwarn << "[" << this->dataPtr->modelName << "] "
+@@ -1640,6 +1715,21 @@ bool gz::sim::systems::ArduPilotPlugin::ReceiveServoPacket()
+ 
+     this->UpdateMotorCommands(pkt_pwm);
+ 
++    if (this->dataPtr->rov2T200)
++    {
++        this->dataPtr->lastFreshPacket = std::chrono::steady_clock::now();
++        // A reset or outage must not replay a non-neutral motor command.
++        if (this->dataPtr->requireNeutral &&
++            std::all_of(this->dataPtr->controls.begin(), this->dataPtr->controls.end(),
++                [](const auto &control)
++                {
++                    return control.auxiliaryCommand || (control.outputReady && control.cmd == 0.0);
++                }))
++        {
++            this->dataPtr->requireNeutral = false;
++        }
++    }
++
+     return true;
+ }
+ 
+@@ -1690,6 +1780,16 @@ void gz::sim::systems::ArduPilotPlugin::UpdateMotorCommands(
+                   raw_cmd = gz::math::clamp(raw_cmd, 0.0, 1.0);
+                   this->dataPtr->controls[i].cmd =
+                       multiplier * (raw_cmd + offset);
++                  if (this->dataPtr->rov2T200 && !this->dataPtr->controls[i].auxiliaryCommand)
++                  {
++                    // Sub's mixer centers reversible motor outputs at 1500 us.
++                    // Normalize each half independently before applying polarity.
++                    constexpr double neutral = 1500.0;
++                    const double range = pwm < neutral ?
++                        neutral - pwm_min : pwm_max - neutral;
++                    this->dataPtr->controls[i].cmd = gz::math::clamp(
++                        multiplier * (pwm - neutral) / range, -1.0, 1.0);
++                  }
+ #if 0
+                   gzdbg << "apply input chan["
+                       << this->dataPtr->controls[i].channel

@@ -1,0 +1,142 @@
+1.0725 PARAM_VALUE {param_id : BARO_SPEC_GRAV, param_value : 1.0010204315185547, param_type : 9, param_count : 1380, param_index : 65535}
+1.7625 STATUSTEXT {severity : 6, text : Barometer 1 calibration complete, id : 0, chunk_seq : 0}
+1.7625 STATUSTEXT {severity : 6, text : Barometer 2 calibration complete, id : 0, chunk_seq : 0}
+1.7625 PARAM_VALUE {param_id : BARO_PRIMARY, param_value : 0.0, param_type : 2, param_count : 1380, param_index : 65535}
+1.7675 PARAM_VALUE {param_id : EK2_ALT_M_NSE, param_value : 0.10000000149011612, param_type : 9, param_count : 1380, param_index : 65535}
+1.77 PARAM_VALUE {param_id : EK3_ALT_M_NSE, param_value : 0.10000000149011612, param_type : 9, param_count : 1380, param_index : 65535}
+1.77 PARAM_VALUE {param_id : INS_GYR_ID, param_value : 2752772.0, param_type : 6, param_count : 1380, param_index : 65535}
+1.77 PARAM_VALUE {param_id : INS_ACC_ID, param_value : 2753028.0, param_type : 6, param_count : 1380, param_index : 65535}
+1.77 PARAM_VALUE {param_id : INS_GYR2_ID, param_value : 2752780.0, param_type : 6, param_count : 1380, param_index : 65535}
+1.775 PARAM_VALUE {param_id : INS_ACC2_ID, param_value : 2753036.0, param_type : 6, param_count : 1380, param_index : 65535}
+1.775 STATUSTEXT {severity : 6, text : ArduPilot Ready, id : 0, chunk_seq : 0}
+1.775 STATUSTEXT {severity : 6, text : AHRS: DCM active, id : 0, chunk_seq : 0}
+1.78 PARAM_VALUE {param_id : ARMING_SKIPCHK, param_value : 16776767.0, param_type : 6, param_count : 1384, param_index : 65535}
+2.055 PARAM_VALUE {param_id : BARO_SPEC_GRAV, param_value : 1.0010204315185547, param_type : 9, param_count : 1384, param_index : 65535}
+2.7725 PARAM_VALUE {param_id : EK3_SRC1_POSXY, param_value : 3.0, param_type : 2, param_count : 1384, param_index : 65535}
+3.055 PARAM_VALUE {param_id : BARO_SPEC_GRAV, param_value : 1.0010204315185547, param_type : 9, param_count : 1384, param_index : 65535}
+3.7725 STATUSTEXT {severity : 6, text : EKF3 IMU0 initialised, id : 0, chunk_seq : 0}
+3.7725 STATUSTEXT {severity : 6, text : EKF3 IMU1 initialised, id : 0, chunk_seq : 0}
+3.7725 STATUSTEXT {severity : 6, text : AHRS: EKF3 active, id : 0, chunk_seq : 0}
+4.055 PARAM_VALUE {param_id : BARO_SPEC_GRAV, param_value : 1.0010204315185547, param_type : 9, param_count : 1384, param_index : 65535}
+4.7725 STATUSTEXT {severity : 2, text : Lost manual control, id : 0, chunk_seq : 0}
+5.055 PARAM_VALUE {param_id : BARO_SPEC_GRAV, param_value : 1.0010204315185547, param_type : 9, param_count : 1384, param_index : 65535}
+5.3275 STATUSTEXT {severity : 6, text : EKF3 IMU0 tilt alignment complete, id : 0, chunk_seq : 0}
+5.3275 STATUSTEXT {severity : 6, text : EKF3 IMU1 tilt alignment complete, id : 0, chunk_seq : 0}
+5.4525 STATUSTEXT {severity : 6, text : EKF3 IMU0 MAG0 initial yaw alignment complete, id : 0, chunk_seq : 0}
+5.4525 STATUSTEXT {severity : 6, text : EKF3 IMU1 MAG0 initial yaw alignment complete, id : 0, chunk_seq : 0}
+6.055 PARAM_VALUE {param_id : BARO_SPEC_GRAV, param_value : 1.0010204315185547, param_type : 9, param_count : 1384, param_index : 65535}
+7.055 PARAM_VALUE {param_id : BARO_SPEC_GRAV, param_value : 1.0010204315185547, param_type : 9, param_count : 1384, param_index : 65535}
+8.055 PARAM_VALUE {param_id : BARO_SPEC_GRAV, param_value : 1.0010204315185547, param_type : 9, param_count : 1384, param_index : 65535}
+9.055 PARAM_VALUE {param_id : BARO_SPEC_GRAV, param_value : 1.0010204315185547, param_type : 9, param_count : 1384, param_index : 65535}
+9.0825 STATUSTEXT {severity : 6, text : GPS 1: probing for u-blox at 230400 baud, id : 0, chunk_seq : 0}
+9.0975 STATUSTEXT {severity : 6, text : GPS 1: detected u-blox, id : 0, chunk_seq : 0}
+10.055 PARAM_VALUE {param_id : BARO_SPEC_GRAV, param_value : 1.0010204315185547, param_type : 9, param_count : 1384, param_index : 65535}
+11.055 PARAM_VALUE {param_id : BARO_SPEC_GRAV, param_value : 1.0010204315185547, param_type : 9, param_count : 1384, param_index : 65535}
+12.055 PARAM_VALUE {param_id : BARO_SPEC_GRAV, param_value : 1.0010204315185547, param_type : 9, param_count : 1384, param_index : 65535}
+13.055 PARAM_VALUE {param_id : BARO_SPEC_GRAV, param_value : 1.0010204315185547, param_type : 9, param_count : 1384, param_index : 65535}
+14.055 PARAM_VALUE {param_id : BARO_SPEC_GRAV, param_value : 1.0010204315185547, param_type : 9, param_count : 1384, param_index : 65535}
+15.055 PARAM_VALUE {param_id : BARO_SPEC_GRAV, param_value : 1.0010204315185547, param_type : 9, param_count : 1384, param_index : 65535}
+16.055 PARAM_VALUE {param_id : BARO_SPEC_GRAV, param_value : 1.0010204315185547, param_type : 9, param_count : 1384, param_index : 65535}
+17.055 PARAM_VALUE {param_id : BARO_SPEC_GRAV, param_value : 1.0010204315185547, param_type : 9, param_count : 1384, param_index : 65535}
+18.0575 PARAM_VALUE {param_id : BARO_SPEC_GRAV, param_value : 1.0010204315185547, param_type : 9, param_count : 1384, param_index : 65535}
+19.0575 PARAM_VALUE {param_id : BARO_SPEC_GRAV, param_value : 1.0010204315185547, param_type : 9, param_count : 1384, param_index : 65535}
+19.4775 STATUSTEXT {severity : 6, text : EKF3 IMU0 origin set, id : 0, chunk_seq : 0}
+19.48 STATUSTEXT {severity : 6, text : EKF3 IMU1 origin set, id : 0, chunk_seq : 0}
+19.48 PARAM_VALUE {param_id : MIS_TOTAL, param_value : 1.0, param_type : 4, param_count : 1384, param_index : 65535}
+20.0575 PARAM_VALUE {param_id : BARO_SPEC_GRAV, param_value : 1.0010204315185547, param_type : 9, param_count : 1384, param_index : 65535}
+21.0575 PARAM_VALUE {param_id : BARO_SPEC_GRAV, param_value : 1.0010204315185547, param_type : 9, param_count : 1384, param_index : 65535}
+22.0575 PARAM_VALUE {param_id : BARO_SPEC_GRAV, param_value : 1.0010204315185547, param_type : 9, param_count : 1384, param_index : 65535}
+23.0575 PARAM_VALUE {param_id : BARO_SPEC_GRAV, param_value : 1.0010204315185547, param_type : 9, param_count : 1384, param_index : 65535}
+24.0575 PARAM_VALUE {param_id : BARO_SPEC_GRAV, param_value : 1.0010204315185547, param_type : 9, param_count : 1384, param_index : 65535}
+25.0575 PARAM_VALUE {param_id : BARO_SPEC_GRAV, param_value : 1.0010204315185547, param_type : 9, param_count : 1384, param_index : 65535}
+26.0575 PARAM_VALUE {param_id : BARO_SPEC_GRAV, param_value : 1.0010204315185547, param_type : 9, param_count : 1384, param_index : 65535}
+27.0575 PARAM_VALUE {param_id : BARO_SPEC_GRAV, param_value : 1.0010204315185547, param_type : 9, param_count : 1384, param_index : 65535}
+28.0575 PARAM_VALUE {param_id : BARO_SPEC_GRAV, param_value : 1.0010204315185547, param_type : 9, param_count : 1384, param_index : 65535}
+29.0575 PARAM_VALUE {param_id : BARO_SPEC_GRAV, param_value : 1.0010204315185547, param_type : 9, param_count : 1384, param_index : 65535}
+30.0575 PARAM_VALUE {param_id : BARO_SPEC_GRAV, param_value : 1.0010204315185547, param_type : 9, param_count : 1384, param_index : 65535}
+31.05 PARAM_VALUE {param_id : STAT_RUNTIME, param_value : 31.0, param_type : 6, param_count : 1384, param_index : 65535}
+31.0575 PARAM_VALUE {param_id : BARO_SPEC_GRAV, param_value : 1.0010204315185547, param_type : 9, param_count : 1384, param_index : 65535}
+32.0575 PARAM_VALUE {param_id : BARO_SPEC_GRAV, param_value : 1.0010204315185547, param_type : 9, param_count : 1384, param_index : 65535}
+33.0575 PARAM_VALUE {param_id : BARO_SPEC_GRAV, param_value : 1.0010204315185547, param_type : 9, param_count : 1384, param_index : 65535}
+34.06 PARAM_VALUE {param_id : BARO_SPEC_GRAV, param_value : 1.0010204315185547, param_type : 9, param_count : 1384, param_index : 65535}
+35.06 PARAM_VALUE {param_id : BARO_SPEC_GRAV, param_value : 1.0010204315185547, param_type : 9, param_count : 1384, param_index : 65535}
+36.06 PARAM_VALUE {param_id : BARO_SPEC_GRAV, param_value : 1.0010204315185547, param_type : 9, param_count : 1384, param_index : 65535}
+37.06 PARAM_VALUE {param_id : BARO_SPEC_GRAV, param_value : 1.0010204315185547, param_type : 9, param_count : 1384, param_index : 65535}
+38.06 PARAM_VALUE {param_id : BARO_SPEC_GRAV, param_value : 1.0010204315185547, param_type : 9, param_count : 1384, param_index : 65535}
+39.06 PARAM_VALUE {param_id : BARO_SPEC_GRAV, param_value : 1.0010204315185547, param_type : 9, param_count : 1384, param_index : 65535}
+40.06 PARAM_VALUE {param_id : BARO_SPEC_GRAV, param_value : 1.0010204315185547, param_type : 9, param_count : 1384, param_index : 65535}
+41.06 PARAM_VALUE {param_id : BARO_SPEC_GRAV, param_value : 1.0010204315185547, param_type : 9, param_count : 1384, param_index : 65535}
+42.06 PARAM_VALUE {param_id : BARO_SPEC_GRAV, param_value : 1.0010204315185547, param_type : 9, param_count : 1384, param_index : 65535}
+43.06 PARAM_VALUE {param_id : BARO_SPEC_GRAV, param_value : 1.0010204315185547, param_type : 9, param_count : 1384, param_index : 65535}
+43.8825 STATUSTEXT {severity : 6, text : EKF3 IMU0 is using GPS, id : 0, chunk_seq : 0}
+43.8825 STATUSTEXT {severity : 6, text : EKF3 IMU1 is using GPS, id : 0, chunk_seq : 0}
+44.06 PARAM_VALUE {param_id : BARO_SPEC_GRAV, param_value : 1.0010204315185547, param_type : 9, param_count : 1384, param_index : 65535}
+45.06 PARAM_VALUE {param_id : BARO_SPEC_GRAV, param_value : 1.0010204315185547, param_type : 9, param_count : 1384, param_index : 65535}
+46.06 PARAM_VALUE {param_id : BARO_SPEC_GRAV, param_value : 1.0010204315185547, param_type : 9, param_count : 1384, param_index : 65535}
+47.06 PARAM_VALUE {param_id : BARO_SPEC_GRAV, param_value : 1.0010204315185547, param_type : 9, param_count : 1384, param_index : 65535}
+48.06 PARAM_VALUE {param_id : BARO_SPEC_GRAV, param_value : 1.0010204315185547, param_type : 9, param_count : 1384, param_index : 65535}
+49.06 PARAM_VALUE {param_id : BARO_SPEC_GRAV, param_value : 1.0010204315185547, param_type : 9, param_count : 1384, param_index : 65535}
+50.06 PARAM_VALUE {param_id : BARO_SPEC_GRAV, param_value : 1.0010204315185547, param_type : 9, param_count : 1384, param_index : 65535}
+51.06 PARAM_VALUE {param_id : BARO_SPEC_GRAV, param_value : 1.0010204315185547, param_type : 9, param_count : 1384, param_index : 65535}
+52.06 PARAM_VALUE {param_id : BARO_SPEC_GRAV, param_value : 1.0010204315185547, param_type : 9, param_count : 1384, param_index : 65535}
+53.06 PARAM_VALUE {param_id : BARO_SPEC_GRAV, param_value : 1.0010204315185547, param_type : 9, param_count : 1384, param_index : 65535}
+54.06 PARAM_VALUE {param_id : BARO_SPEC_GRAV, param_value : 1.0010204315185547, param_type : 9, param_count : 1384, param_index : 65535}
+55.06 PARAM_VALUE {param_id : BARO_SPEC_GRAV, param_value : 1.0010204315185547, param_type : 9, param_count : 1384, param_index : 65535}
+56.06 PARAM_VALUE {param_id : BARO_SPEC_GRAV, param_value : 1.0010204315185547, param_type : 9, param_count : 1384, param_index : 65535}
+57.06 PARAM_VALUE {param_id : BARO_SPEC_GRAV, param_value : 1.0010204315185547, param_type : 9, param_count : 1384, param_index : 65535}
+58.06 PARAM_VALUE {param_id : BARO_SPEC_GRAV, param_value : 1.0010204315185547, param_type : 9, param_count : 1384, param_index : 65535}
+59.06 PARAM_VALUE {param_id : BARO_SPEC_GRAV, param_value : 1.0010204315185547, param_type : 9, param_count : 1384, param_index : 65535}
+60.06 PARAM_VALUE {param_id : BARO_SPEC_GRAV, param_value : 1.0010204315185547, param_type : 9, param_count : 1384, param_index : 65535}
+61.06 PARAM_VALUE {param_id : BARO_SPEC_GRAV, param_value : 1.0010204315185547, param_type : 9, param_count : 1384, param_index : 65535}
+61.815 PARAM_VALUE {param_id : STAT_RUNTIME, param_value : 61.0, param_type : 6, param_count : 1384, param_index : 65535}
+62.06 PARAM_VALUE {param_id : BARO_SPEC_GRAV, param_value : 1.0010204315185547, param_type : 9, param_count : 1384, param_index : 65535}
+63.06 PARAM_VALUE {param_id : BARO_SPEC_GRAV, param_value : 1.0010204315185547, param_type : 9, param_count : 1384, param_index : 65535}
+64.06 PARAM_VALUE {param_id : BARO_SPEC_GRAV, param_value : 1.0010204315185547, param_type : 9, param_count : 1384, param_index : 65535}
+65.06 PARAM_VALUE {param_id : BARO_SPEC_GRAV, param_value : 1.0010204315185547, param_type : 9, param_count : 1384, param_index : 65535}
+66.06 PARAM_VALUE {param_id : BARO_SPEC_GRAV, param_value : 1.0010204315185547, param_type : 9, param_count : 1384, param_index : 65535}
+67.06 PARAM_VALUE {param_id : BARO_SPEC_GRAV, param_value : 1.0010204315185547, param_type : 9, param_count : 1384, param_index : 65535}
+68.06 PARAM_VALUE {param_id : BARO_SPEC_GRAV, param_value : 1.0010204315185547, param_type : 9, param_count : 1384, param_index : 65535}
+69.06 PARAM_VALUE {param_id : BARO_SPEC_GRAV, param_value : 1.0010204315185547, param_type : 9, param_count : 1384, param_index : 65535}
+70.06 PARAM_VALUE {param_id : BARO_SPEC_GRAV, param_value : 1.0010204315185547, param_type : 9, param_count : 1384, param_index : 65535}
+71.06 PARAM_VALUE {param_id : BARO_SPEC_GRAV, param_value : 1.0010204315185547, param_type : 9, param_count : 1384, param_index : 65535}
+72.06 PARAM_VALUE {param_id : BARO_SPEC_GRAV, param_value : 1.0010204315185547, param_type : 9, param_count : 1384, param_index : 65535}
+73.06 PARAM_VALUE {param_id : BARO_SPEC_GRAV, param_value : 1.0010204315185547, param_type : 9, param_count : 1384, param_index : 65535}
+74.06 PARAM_VALUE {param_id : BARO_SPEC_GRAV, param_value : 1.0010204315185547, param_type : 9, param_count : 1384, param_index : 65535}
+75.06 PARAM_VALUE {param_id : BARO_SPEC_GRAV, param_value : 1.0010204315185547, param_type : 9, param_count : 1384, param_index : 65535}
+76.06 PARAM_VALUE {param_id : BARO_SPEC_GRAV, param_value : 1.0010204315185547, param_type : 9, param_count : 1384, param_index : 65535}
+77.06 PARAM_VALUE {param_id : BARO_SPEC_GRAV, param_value : 1.0010204315185547, param_type : 9, param_count : 1384, param_index : 65535}
+78.06 PARAM_VALUE {param_id : BARO_SPEC_GRAV, param_value : 1.0010204315185547, param_type : 9, param_count : 1384, param_index : 65535}
+79.06 PARAM_VALUE {param_id : BARO_SPEC_GRAV, param_value : 1.0010204315185547, param_type : 9, param_count : 1384, param_index : 65535}
+80.06 PARAM_VALUE {param_id : BARO_SPEC_GRAV, param_value : 1.0010204315185547, param_type : 9, param_count : 1384, param_index : 65535}
+81.06 PARAM_VALUE {param_id : BARO_SPEC_GRAV, param_value : 1.0010204315185547, param_type : 9, param_count : 1384, param_index : 65535}
+82.06 PARAM_VALUE {param_id : BARO_SPEC_GRAV, param_value : 1.0010204315185547, param_type : 9, param_count : 1384, param_index : 65535}
+83.06 PARAM_VALUE {param_id : BARO_SPEC_GRAV, param_value : 1.0010204315185547, param_type : 9, param_count : 1384, param_index : 65535}
+84.06 PARAM_VALUE {param_id : BARO_SPEC_GRAV, param_value : 1.0010204315185547, param_type : 9, param_count : 1384, param_index : 65535}
+85.06 PARAM_VALUE {param_id : BARO_SPEC_GRAV, param_value : 1.0010204315185547, param_type : 9, param_count : 1384, param_index : 65535}
+86.06 PARAM_VALUE {param_id : BARO_SPEC_GRAV, param_value : 1.0010204315185547, param_type : 9, param_count : 1384, param_index : 65535}
+87.06 PARAM_VALUE {param_id : BARO_SPEC_GRAV, param_value : 1.0010204315185547, param_type : 9, param_count : 1384, param_index : 65535}
+88.06 PARAM_VALUE {param_id : BARO_SPEC_GRAV, param_value : 1.0010204315185547, param_type : 9, param_count : 1384, param_index : 65535}
+89.06 PARAM_VALUE {param_id : BARO_SPEC_GRAV, param_value : 1.0010204315185547, param_type : 9, param_count : 1384, param_index : 65535}
+90.06 PARAM_VALUE {param_id : BARO_SPEC_GRAV, param_value : 1.0010204315185547, param_type : 9, param_count : 1384, param_index : 65535}
+91.06 PARAM_VALUE {param_id : BARO_SPEC_GRAV, param_value : 1.0010204315185547, param_type : 9, param_count : 1384, param_index : 65535}
+92.06 PARAM_VALUE {param_id : BARO_SPEC_GRAV, param_value : 1.0010204315185547, param_type : 9, param_count : 1384, param_index : 65535}
+92.815 PARAM_VALUE {param_id : STAT_RUNTIME, param_value : 92.0, param_type : 6, param_count : 1384, param_index : 65535}
+93.06 PARAM_VALUE {param_id : BARO_SPEC_GRAV, param_value : 1.0010204315185547, param_type : 9, param_count : 1384, param_index : 65535}
+94.06 PARAM_VALUE {param_id : BARO_SPEC_GRAV, param_value : 1.0010204315185547, param_type : 9, param_count : 1384, param_index : 65535}
+95.06 PARAM_VALUE {param_id : BARO_SPEC_GRAV, param_value : 1.0010204315185547, param_type : 9, param_count : 1384, param_index : 65535}
+96.06 PARAM_VALUE {param_id : BARO_SPEC_GRAV, param_value : 1.0010204315185547, param_type : 9, param_count : 1384, param_index : 65535}
+97.06 PARAM_VALUE {param_id : BARO_SPEC_GRAV, param_value : 1.0010204315185547, param_type : 9, param_count : 1384, param_index : 65535}
+98.06 PARAM_VALUE {param_id : BARO_SPEC_GRAV, param_value : 1.0010204315185547, param_type : 9, param_count : 1384, param_index : 65535}
+99.06 PARAM_VALUE {param_id : BARO_SPEC_GRAV, param_value : 1.0010204315185547, param_type : 9, param_count : 1384, param_index : 65535}
+100.06 PARAM_VALUE {param_id : BARO_SPEC_GRAV, param_value : 1.0010204315185547, param_type : 9, param_count : 1384, param_index : 65535}
+101.06 PARAM_VALUE {param_id : BARO_SPEC_GRAV, param_value : 1.0010204315185547, param_type : 9, param_count : 1384, param_index : 65535}
+102.06 PARAM_VALUE {param_id : BARO_SPEC_GRAV, param_value : 1.0010204315185547, param_type : 9, param_count : 1384, param_index : 65535}
+103.06 PARAM_VALUE {param_id : BARO_SPEC_GRAV, param_value : 1.0010204315185547, param_type : 9, param_count : 1384, param_index : 65535}
+104.06 PARAM_VALUE {param_id : BARO_SPEC_GRAV, param_value : 1.0010204315185547, param_type : 9, param_count : 1384, param_index : 65535}
+105.06 PARAM_VALUE {param_id : BARO_SPEC_GRAV, param_value : 1.0010204315185547, param_type : 9, param_count : 1384, param_index : 65535}
+106.06 PARAM_VALUE {param_id : BARO_SPEC_GRAV, param_value : 1.0010204315185547, param_type : 9, param_count : 1384, param_index : 65535}
+107.06 PARAM_VALUE {param_id : BARO_SPEC_GRAV, param_value : 1.0010204315185547, param_type : 9, param_count : 1384, param_index : 65535}
+108.06 PARAM_VALUE {param_id : BARO_SPEC_GRAV, param_value : 1.0010204315185547, param_type : 9, param_count : 1384, param_index : 65535}
+109.06 PARAM_VALUE {param_id : BARO_SPEC_GRAV, param_value : 1.0010204315185547, param_type : 9, param_count : 1384, param_index : 65535}
+110.06 PARAM_VALUE {param_id : BARO_SPEC_GRAV, param_value : 1.0010204315185547, param_type : 9, param_count : 1384, param_index : 65535}
+111.06 PARAM_VALUE {param_id : BARO_SPEC_GRAV, param_value : 1.0010204315185547, param_type : 9, param_count : 1384, param_index : 65535}

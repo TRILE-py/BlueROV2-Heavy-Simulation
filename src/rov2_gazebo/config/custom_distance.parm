@@ -1,0 +1,8 @@
+# Simulation only. MAVLink forward sonar, metres, no contact by default.
+RNGFND1_TYPE 10
+RNGFND1_ORIENT 0
+RNGFND1_MIN 0.30
+RNGFND1_MAX 8.0
+PHDS_DIST_MIN 1.0
+PHDS_ACTION 0
+PHDS_USE_EKF 0

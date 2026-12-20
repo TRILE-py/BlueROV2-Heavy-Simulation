@@ -1,0 +1,319 @@
+--- a/src/GstCameraPlugin.cc
++++ b/src/GstCameraPlugin.cc
+@@ -20,6 +20,7 @@
+ #include <gst/app/gstappsrc.h>
+ #include <gst/gst.h>
+ 
++#include <algorithm>
+ #include <atomic>
+ #include <cmath>
+ #include <iostream>
+@@ -28,6 +29,8 @@
+ #include <thread>
+ #include <vector>
+ 
++#include <gz/math/Pose3.hh>
++#include <gz/msgs/double.pb.h>
+ #include <gz/plugin/Register.hh>
+ #include <gz/rendering/Camera.hh>
+ #include <gz/rendering/RenderingIface.hh>
+@@ -40,7 +43,7 @@
+ #include <gz/sim/rendering/Events.hh>
+ #include <gz/transport/Node.hh>
+ 
+-#include <opencv2/opencv.hpp>
++#include <cstring>
+ 
+ namespace gz {
+ namespace sim {
+@@ -52,6 +55,7 @@
+ class GstCameraPlugin::Impl {
+    public:
+     void InitializeCamera();
++    void UpdateTilt();
+     void StartStreaming();
+     static void *StartThread(void *);
+     void StartGstThread();
+@@ -69,6 +73,7 @@
+     std::string rtmpLocation;
+     bool useBasicPipeline{false};
+     bool useCuda{false};
++    bool autoStart{false};
+     bool useVaapi{true};
+     std::string imageTopic;
+     std::string enableTopic;
+@@ -86,7 +91,9 @@
+     // set from a start request until the GStreamer thread exits, so that a
+     // second request while the pipeline is still being built is ignored
+     std::atomic<bool> isGstThreadRunning{false};
+-    bool requestedStartStreaming{false};
++    std::atomic<bool> requestedStartStreaming{false};
++    std::atomic<double> tilt{0.0};
++    std::string tiltTopic;
+ 
+     GMainLoop *gst_loop{nullptr};
+     GstElement *source{nullptr};
+@@ -100,6 +107,8 @@
+     rendering::ScenePtr scene;
+     rendering::CameraPtr camera;
+     std::string cameraName;
++    rendering::CameraPtr depthCamera;
++    std::string depthCameraName;
+     std::vector<common::ConnectionPtr> connections;
+     transport::Node node;
+ };
+@@ -112,7 +121,8 @@
+ 
+ GstCameraPlugin::~GstCameraPlugin()
+ {
+-    impl->OnRenderTeardown();
++    impl->connections.clear();
++    impl->StopStreaming();
+ }
+ 
+ void GstCameraPlugin::Configure(
+@@ -199,6 +209,22 @@
+         impl->enableTopic = _sdf->Get<std::string>("enable_topic");
+     }
+ 
++    impl->autoStart = _sdf->Get("auto_start", false).first;
++    impl->requestedStartStreaming = impl->autoStart;
++    impl->tiltTopic = _sdf->Get("tilt_topic", std::string{}).first;
++    if (!impl->tiltTopic.empty())
++    {
++        impl->cameraName = _sdf->Get<std::string>("render_sensor_name");
++        impl->depthCameraName = _sdf->Get("render_depth_sensor_name", std::string{}).first;
++        impl->node.Subscribe<msgs::Double>(impl->tiltTopic,
++            [this](const msgs::Double &msg)
++            {
++                impl->tilt = std::clamp(msg.data(), -GZ_PI / 2, GZ_PI / 2);
++            });
++        impl->connections.push_back(_eventMgr.Connect<events::PreRender>(
++            std::bind(&GstCameraPlugin::Impl::UpdateTilt, impl.get())));
++    }
++
+     //! @note subscriptions are deferred to Pre-Update as the enclosing
+     //  sensor must be fully initialised before entity - component queries
+     //  for topics names etc. to succeed.
+@@ -257,13 +283,35 @@
+         impl->is_initialised = true;
+     }
+ 
+-    if (!impl->camera && !impl->cameraName.empty())
++    if (impl->tiltTopic.empty() && !impl->camera && !impl->cameraName.empty())
+     {
+         impl->InitializeCamera();
+         return;
+     }
+ }
+ 
++void GstCameraPlugin::Impl::UpdateTilt()
++{
++    if (!camera)
++    {
++        InitializeCamera();
++    }
++    if (!depthCamera && scene && !depthCameraName.empty())
++        depthCamera = std::dynamic_pointer_cast<rendering::Camera>(
++            scene->SensorByName(depthCameraName));
++
++    // Both optical passes share the same pitch for this render step.
++    const math::Quaterniond rotation(0, tilt.load(), 0);
++    for (const auto &sensor : {camera, depthCamera})
++    {
++        if (!sensor)
++            continue;
++        auto pose = sensor->LocalPose();
++        pose.Rot() = rotation;
++        sensor->SetLocalPose(pose);
++    }
++}
++
+ void GstCameraPlugin::Impl::InitializeCamera()
+ {
+     // Wait for render engine to be available.
+@@ -282,8 +330,8 @@
+     if (scene == nullptr || !scene->IsInitialized()
+         || scene->SensorCount() == 0)
+     {
+-        gzwarn << "GstCameraPlugin: no scene or camera sensors available"
+-               << std::endl;
++        if (tiltTopic.empty())
++            gzwarn << "GstCameraPlugin: no scene or camera sensors available" << std::endl;
+         return;
+     }
+ 
+@@ -293,8 +341,8 @@
+         auto sensor = scene->SensorByName(cameraName);
+         if (!sensor)
+         {
+-            gzerr << "GstCameraPlugin: unable to find sensor ["
+-                  << cameraName << "]" << std::endl;
++            if (tiltTopic.empty())
++                gzerr << "GstCameraPlugin: unable to find sensor [" << cameraName << "]" << std::endl;
+             return;
+         }
+ 
+@@ -363,7 +411,7 @@
+     // Configure source element
+     g_object_set(G_OBJECT(source), "caps",
+         gst_caps_new_simple("video/x-raw",
+-                            "format", G_TYPE_STRING, "I420",
++                            "format", G_TYPE_STRING, "RGB",
+                             "width", G_TYPE_INT, width,
+                             "height", G_TYPE_INT, height,
+                             "framerate", GST_TYPE_FRACTION,
+@@ -453,11 +501,11 @@
+     g_object_set(G_OBJECT(queue), "max-size-buffers", 1,
+         "max-size-bytes", 0, "max-size-time", 0, "leaky", 2, nullptr);
+ 
+-    // Resend SPS/PPS with every IDR frame so receivers can join mid-stream
+-    g_object_set(G_OBJECT(payloader), "config-interval", -1, nullptr);
++    // Send SPS/PPS with every IDR and keep packets below typical Ethernet MTU.
++    g_object_set(G_OBJECT(payloader), "config-interval", -1, "mtu", 1200, nullptr);
+ 
+     g_object_set(G_OBJECT(sink), "host", udpHost.c_str(),
+-        "port", udpPort, nullptr);
++        "port", udpPort, "sync", false, nullptr);
+ 
+     if (!source || !queue || !converter || !encoder || !h264_parser
+         || !payloader || !sink)
+@@ -526,11 +574,15 @@
+     {
+         gzdbg << "Using Cuda" << std::endl;
+         encoder = gst_element_factory_make("nvh264enc", nullptr);
+-        // preset 5: low-latency-hp
+-        g_object_set(G_OBJECT(encoder), "bitrate", 800, "preset", 5,
+-            "gop-size", 10, nullptr);
++        if (encoder)
++        {
++            gzmsg << "GstCameraPlugin: NVIDIA NVENC encoder" << std::endl;
++            g_object_set(G_OBJECT(encoder), "bitrate", 800, "preset", 5,
++                "gop-size", 10, "zerolatency", true, nullptr);
++            return encoder;
++        }
++        gzwarn << "GstCameraPlugin: NVENC unavailable, using x264" << std::endl;
+     }
+-    else
+     {
+         // VA-API hardware encoder, only registered when a VA device that
+         // supports H.264 encoding is found
+@@ -547,8 +599,13 @@
+         else
+         {
+             encoder = gst_element_factory_make("x264enc", nullptr);
+-            g_object_set(G_OBJECT(encoder), "bitrate", 800, "speed-preset", 6,
+-                "tune", 4, "key-int-max", 10, nullptr);
++            if (encoder)
++            {
++                gzmsg << "GstCameraPlugin: x264 encoder" << std::endl;
++                g_object_set(G_OBJECT(encoder), "bitrate", 800, "speed-preset", 2,
++                    "tune", 4, "threads", 1, "sliced-threads", false,
++                    "key-int-max", 10, nullptr);
++            }
+         }
+     }
+     return encoder;
+@@ -556,46 +613,35 @@
+ 
+ void GstCameraPlugin::Impl::OnImage(const msgs::Image &msg)
+ {
+-    if (requestedStartStreaming)
++    if (requestedStartStreaming.exchange(false))
+     {
+         width = msg.width();
+         height = msg.height();
+         StartStreaming();
+-        requestedStartStreaming = false;
+         return;
+     }
+ 
+     if (!isGstMainLoopActive) return;
+ 
+-    // Alloc buffer
+-    const guint size = width * height * 3 / 2;
+-    GstBuffer *buffer = gst_buffer_new_allocate(NULL, size, NULL);
+-
++    // Gazebo supplies RGB8; use the existing GStreamer videoconvert element
++    // instead of converting to YUV on the transport callback thread.
++    const size_t rowBytes = width * 3;
++    const size_t stride = (rowBytes + 3) & ~size_t{3};
++    if (msg.width() != width || msg.height() != height || msg.step() < rowBytes ||
++        msg.data().size() < static_cast<size_t>(msg.step()) * height)
++        return;
++    GstBuffer *buffer = gst_buffer_new_allocate(nullptr, stride * height, nullptr);
+     if (!buffer)
+-    {
+-        gzerr << "GstCameraPlugin: gst_buffer_new_allocate failed"
+-              << std::endl;
+         return;
+-    }
+ 
+     GstMapInfo map;
+-
+     if (!gst_buffer_map(buffer, &map, GST_MAP_WRITE))
+     {
+-        gzerr << "GstCameraPlugin: gst_buffer_map failed" << std::endl;
++        gst_buffer_unref(buffer);
+         return;
+     }
+-
+-    // Color Conversion from RGB to YUV
+-    const int rows = static_cast<int>(height);
+-    const int cols = static_cast<int>(width);
+-    cv::Mat frame = cv::Mat(rows, cols, CV_8UC3);
+-    cv::Mat frameYUV = cv::Mat(rows, cols, CV_8UC3);
+-    frame.data = reinterpret_cast<unsigned char *>(
+-        const_cast<char *>(msg.data().c_str()));
+-
+-    cvtColor(frame, frameYUV, cv::COLOR_RGB2YUV_I420);
+-    memcpy(map.data, frameYUV.data, size);
++    for (size_t row = 0; row < height; ++row)
++        std::memcpy(map.data + row * stride, msg.data().data() + row * msg.step(), rowBytes);
+     gst_buffer_unmap(buffer, &map);
+ 
+     GstFlowReturn ret =
+@@ -626,8 +672,11 @@
+ 
+ void GstCameraPlugin::Impl::OnRenderTeardown()
+ {
+-    StopStreaming();
++    // Keep RTP sequence and timestamps across a rendering reset in the same system.
++    if (!autoStart)
++        StopStreaming();
+     camera.reset();
++    depthCamera.reset();
+     scene.reset();
+ }
+ 
+@@ -657,12 +706,24 @@
+ }  // namespace sim
+ }  // namespace gz
+ 
++namespace rov2
++{
++class ResettableGstCamera final : public gz::sim::systems::GstCameraPlugin,
++    public gz::sim::ISystemReset
++{
++public:
++    void Reset(const gz::sim::UpdateInfo &, gz::sim::EntityComponentManager &) override
++    {
++        // Retain the RTP session while Gazebo resets the clock and sensor scene.
++    }
++};
++}
++
+ GZ_ADD_PLUGIN(
+-    gz::sim::systems::GstCameraPlugin,
++    rov2::ResettableGstCamera,
+     gz::sim::System,
+-    gz::sim::systems::GstCameraPlugin::ISystemConfigure,
+-    gz::sim::systems::GstCameraPlugin::ISystemPreUpdate)
++    gz::sim::ISystemConfigure,
++    gz::sim::ISystemPreUpdate,
++    gz::sim::ISystemReset)
+ 
+-GZ_ADD_PLUGIN_ALIAS(
+-    gz::sim::systems::GstCameraPlugin,
+-    "GstCameraPlugin")
++GZ_ADD_PLUGIN_ALIAS(rov2::ResettableGstCamera, "GstCameraPlugin")

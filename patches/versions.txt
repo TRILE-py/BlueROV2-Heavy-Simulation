@@ -1,0 +1,8 @@
+===== ardupilot =====
+fb773567896014da007bca58358704d4a0d8516f
+===== ardupilot_gazebo =====
+f116b03552d05c8d0b0bed5ed67033a1183121d1
+===== bluerov_custommode =====
+b1b9f6a081330f26af673630f9b85c7bb9bbea89
+===== stock_fresh =====
+fb773567896014da007bca58358704d4a0d8516f

@@ -1,0 +1,18 @@
+rov2_ping_protocol:
+  ros__parameters:
+    ping360_acoustics:
+      concrete_reflectivity: 0.85
+      bed_reflectivity: 0.12
+      diffuse_fraction: 0.42
+      specular_exponent: 12.0
+      roughness_rms_m: 0.007
+      absorption_db_per_m: 0.23
+      spreading_exponent: 3.0
+      echo_scale: 390.0
+      # Relative volume scattering power and receiver amplitudes in ADC units.
+      volume_backscatter: 0.00023
+      ringdown_level: 85.0
+      ringdown_decay_m: 0.14
+      receiver_noise: 1.8
+      speckle_contrast: 0.48
+      seed: 360

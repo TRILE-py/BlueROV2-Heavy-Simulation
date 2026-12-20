@@ -1,0 +1,44 @@
+Đại lượng,Điều kiện,Kết quả,Đơn vị,Nguồn
+Gia tốc surge,nominal,1.2820125253314645,m/s²,02_dynamics/mass.csv
+Gia tốc surge,no_added,1.4678632946058983,m/s²,02_dynamics/mass.csv
+Gradient,before_static,10042.01218177532,Pa/m,05_depth_hold/gradient.csv
+Gradient,after_static,9810.000294652484,Pa/m,05_depth_hold/gradient.csv
+RMSE EKF tĩnh,before_static,0.03094625581079175,m,05_depth_hold/gradient.csv
+RMSE EKF tĩnh,after_static,0.010785058668857843,m,05_depth_hold/gradient.csv
+Thời gian xác lập,roll,0.5,s,04_stabilize/angles.csv
+Thời gian xác lập,pitch,1.6199999999999974,s,04_stabilize/angles.csv
+Thời gian xác lập,yaw,0.0,s,04_stabilize/angles.csv
+Bias cuối bậc từ t,25.74,0.022094568277759814,m,05_depth_hold/steps.csv
+Bias cuối bậc từ t,32.74,0.023069476624391464,m,05_depth_hold/steps.csv
+Bias cuối bậc từ t,41.74,0.027530396606674633,m,05_depth_hold/steps.csv
+Bias cuối bậc từ t,50.74,0.027875845390907966,m,05_depth_hold/steps.csv
+Bias cuối bậc từ t,59.74,0.024686356042846882,m,05_depth_hold/steps.csv
+RMSE DVL,hold,0.007158250800143969,m/s,06_dvl_ekf/dvl.csv
+RMSE DVL,drift,0.007063966361210675,m/s,06_dvl_ekf/dvl.csv
+RMSE DVL,lost,0.0076048266120760915,m/s,06_dvl_ekf/dvl.csv
+RMSE DVL,recover,0.007364220249233507,m/s,06_dvl_ekf/dvl.csv
+RMS ngang,hold_0,0.005638173466239578,m,07_position_hold/flows.csv
+RMS ngang,drift_0,0.005166315584791075,m,07_position_hold/flows.csv
+RMS ngang,hold_0.05,0.008305066822085592,m,07_position_hold/flows.csv
+RMS ngang,hold_0.1,0.0031314368622856322,m,07_position_hold/flows.csv
+RMS ngang,drift_0.1,0.3547948501118086,m,07_position_hold/flows.csv
+RMS ngang,hold_0.2,0.0069060601912078355,m,07_position_hold/flows.csv
+RMS ngang,hold_0.3,0.010039199325152107,m,07_position_hold/flows.csv
+RMS ngang,drift_0.3,1.1083571697694325,m,07_position_hold/flows.csv
+Khoảng cách nhỏ nhất,away30,0.9529078497656235,m,08_custom_mode/wall.csv
+Khoảng cách nhỏ nhất,contact01,-0.021581369082926016,m,08_custom_mode/wall.csv
+Khoảng cách nhỏ nhất,counter01,2.14609540559643,m,08_custom_mode/wall.csv
+Khoảng cách nhỏ nhất,cross10,0.9409351653861988,m,08_custom_mode/wall.csv
+Khoảng cách nhỏ nhất,fast01,0.8293087654948941,m,08_custom_mode/wall.csv
+Khoảng cách nhỏ nhất,fused01,0.927945105093557,m,08_custom_mode/wall.csv
+Khoảng cách nhỏ nhất,kf01,0.927857119451406,m,08_custom_mode/wall.csv
+Khoảng cách nhỏ nhất,near02,0.9494972466340242,m,08_custom_mode/wall.csv
+Khoảng cách nhỏ nhất,near15,0.9568610892127674,m,08_custom_mode/wall.csv
+Khoảng cách nhỏ nhất,push10,0.9462808294770126,m,08_custom_mode/wall.csv
+Khoảng cách nhỏ nhất,push30,0.960324728136078,m,08_custom_mode/wall.csv
+Khoảng cách nhỏ nhất,raw01,0.9550528928412094,m,08_custom_mode/wall.csv
+Khoảng cách nhỏ nhất,raw15,0.9540299816631311,m,08_custom_mode/wall.csv
+Khoảng cách nhỏ nhất,stockwall,-0.015618237629901222,m,08_custom_mode/wall.csv
+RMSE raw01,Raw,0.028798550656128557,m,09_distance_filters/filters.csv
+RMSE raw01,KF,0.07230429217562684,m,09_distance_filters/filters.csv
+RMSE raw01,EKF,0.03707790969255694,m,09_distance_filters/filters.csv

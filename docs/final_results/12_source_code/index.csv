@@ -1,0 +1,26 @@
+image,title,path,first,last,version,SHA256,io_formula
+code_01.png,Khối lượng và quán tính,src/rov2_gazebo/models/bluerov2_heavy/model.sdf,4,15,Mô phỏng,8c27cc0dc43ec5d4119e2eaac49ec7fabb13f332ffe7c839843ec74a96810be8,"m, I → động lượng • p = Mν"
+code_02.png,Added Mass,src/rov2_gazebo/models/bluerov2_heavy/model.sdf,16,25,Mô phỏng,8c27cc0dc43ec5d4119e2eaac49ec7fabb13f332ffe7c839843ec74a96810be8,Gia tốc tương đối → phản lực quán tính • −Mₐ ν̇ᵣ
+code_03.png,Cản thủy động,src/rov2_gazebo/models/bluerov2_heavy/model.sdf,415,432,Mô phỏng,8c27cc0dc43ec5d4119e2eaac49ec7fabb13f332ffe7c839843ec74a96810be8,Vận tốc nước tương đối → lực cản • X = −5u − 8|u|u
+code_04.png,Áp suất nước ngọt,external/stock_fresh/libraries/AP_Baro/AP_Baro_SITL.cpp,121,133,Stock fb77356 + FINAL,4e7d2caf9b6697852142c4135b267a788b5c0c10b07924e6507874b21330718a,Độ cao SITL → áp suất • P = P₀ − 9810z
+code_05.png,PWM sang lực,build_humble/rov2_gazebo/ArduPilotPlugin.cc,1368,1381,Mô phỏng,6dd146915a072f74e40bef4ff3063d87d8f3fd810f890e7b1315e2cc5fc721c2,Lệnh chuẩn hóa → N • f = k± u
+code_06.png,Mixer Heavy,external/ardupilot/libraries/AP_Motors/AP_Motors6DOF.cpp,156,166,Stock fb77356,885259c78ae4e2e9fa770067494e2f4d1f04956f6c6f2975873f2edfe7260b32,Sáu lệnh → tám kênh • m ≈ Hu trước giới hạn
+code_07.png,Điều khiển góc,external/ardupilot/libraries/AC_AttitudeControl/AC_AttitudeControl.cpp,987,1001,Stock fb77356,7eb50332f0fceec323ba0d2088c7a3271e7675a52ebd406c0f99e3051690e674,Sai lệch tư thế → tốc độ đặt • ω* ≈ Kθ eθ + bù trước
+code_08.png,PID vận tốc góc,external/ardupilot/libraries/AC_AttitudeControl/AC_AttitudeControl_Sub.cpp,421,433,Stock fb77356,c1b67a96b2e8bffdd4c8f3648e71000ea8bcdcfdc2a35ed0cd6b203f38e6b428,"Gyro, ω* → yêu cầu mô-men • P + I + D và bù trước"
+code_09.png,Stabilize,external/ardupilot/ArduSub/mode_stabilize.cpp,32,44,Stock fb77356,37eed4e58fca70f416ff122d4fa8d18cad7b820b1a3dde8c6f721c891f7beb8d,Cần lái → góc và tốc độ yaw • e = θ* − θ
+code_10.png,Depth Hold,external/ardupilot/ArduSub/mode_althold.cpp,117,130,Stock fb77356,12fddb8f8d661fe2258b517bb076ce9ed31e39287542b3d7401c9d923e51e0e7,"Độ sâu, vận tốc đặt → lệnh đứng • e = h* − h"
+code_11.png,Position Hold,external/ardupilot/ArduSub/mode_poshold.cpp,110,127,Stock fb77356,d71fb0c7c83060875083547286825294e8fef45804bc4dffeeae696d1e07fe95,Vận tốc thân → vận tốc NE → lệnh ngang • vNE = R vB
+code_12.png,DVL qua MAVLink,src/rov2_gazebo/scripts/dvl_mavlink.py,88,102,Tích hợp FINAL,c43aa2e978f33b93981c78581f3f95cdb11a861e33ce81cd3546e1d2ff52f838,"v FLU, covariance → Δs FRD • Δs = diag(1,−1,−1)vΔt"
+code_13.png,EKF3,external/ardupilot/libraries/AP_NavEKF3/AP_NavEKF3_PosVelFusion.cpp,1941,1956,Stock fb77356,ac256829b5e100b31f5f9e2ce13d38a83a3627d1ea81cdcc80bd052826ffac66,Đổi mới vận tốc → hiệu chỉnh trạng thái • Δx = Kν
+code_14.png,Mã chế độ,external/bluerov_custommode/ArduSub/mode.h,46,56,Custom b1b9f6a,5dc576ff4d0ec673c798ab1d204d7fe83ca5643ba6ee2bb2b859ecf1303b7f73,Định danh → số mode • POSHOLD_DIST = 22
+code_15.png,Đăng ký mode,external/bluerov_custommode/ArduSub/mode.cpp,44,57,Custom b1b9f6a,64d454bcf1571fd0ff2c250afc51da5739eeb1472c68d22c114fcb524347b2dc,Mã số → đối tượng • 22 ↦ mode_poshold_dist
+code_16.png,Giảm tốc,external/bluerov_custommode/ArduSub/mode_poshold_dist.cpp,181,196,Custom b1b9f6a,fca88469bae6120c461c8a4121991488a90318533ea5b4dd1973cffb639b716f,"d, vận tốc lái → trần tốc độ • V(d−1)/0,3"
+code_17.png,Tự lùi,external/bluerov_custommode/ArduSub/mode_poshold_dist.cpp,166,181,Custom b1b9f6a,fca88469bae6120c461c8a4121991488a90318533ea5b4dd1973cffb639b716f,"Độ xâm nhập → tốc độ âm • max(−V/2, −100(1−d)) cm/s"
+code_18.png,Dự báo Kalman,external/bluerov_custommode/libraries/AP_CustomEKF/AP_CustomKF_Ping.cpp,25,39,Custom b1b9f6a,5a7e833b9a5622e680260b0d1df2f78d235a3dc3cc3a55c0aaa97b1d25ad5962,"d, v, a → trạng thái dự báo • d⁺ = d − vΔt − aΔt²/2"
+code_19.png,Cập nhật vận tốc,external/bluerov_custommode/libraries/AP_CustomEKF/AP_CustomEKF_Distance.cpp,3,16,Custom b1b9f6a,a678c20b3329a96f05dceded007c52b0789f60a8bbbdbc89ea7f13246ec01ae8,"Vận tốc AHRS → hiệu chỉnh d, v • H = [0 1]"
+code_20.png,Contact,external/bluerov_custommode/ArduSub/mode_poshold_dist.cpp,243,261,Custom b1b9f6a,fca88469bae6120c461c8a4121991488a90318533ea5b4dd1973cffb639b716f,"Cần tiến, v thấp và thời gian → chốt • t ≥ STALL_T"
+code_21.png,Ping qua MAVLink,src/rov2_gazebo/scripts/dvl_mavlink.py,58,72,Tích hợp FINAL,c43aa2e978f33b93981c78581f3f95cdb11a861e33ce81cd3546e1d2ff52f838,Range hợp lệ → DISTANCE_SENSOR • cm = round(100d)
+code_22.png,Navigator,external/bluerov_custommode/libraries/AP_HAL_Linux/hwdef/navigator/hwdef.dat,1,12,Custom b1b9f6a,256461d4b47c4f75c711cab3d5ea9cafa644f098aef402c2080a78cfebfc1508,IMU thô → hệ thân • vB = R vS theo cấu hình bo
+code_23.png,Manual,external/ardupilot/ArduSub/mode_manual.cpp,27,35,Stock fb77356,0c6e13cbf878cae236cde441c69530e516c28c1d6db133138b51335124e1d80a,Kênh RC → mixer • ga = (u + 1)/2
+code_24.png,Kiểm thử,tools/final/run.py,78,86,Kiểm thử FINAL,429603f29fa8f2f17e5ed9b20ce086f2599753f21d19f573fcb2bd69687453cb,Kịch bản → lệnh MAVLink • đích z = −h
+code_25.png,Vận tốc bộ lọc,external/bluerov_custommode/ArduSub/mode_poshold_dist.cpp,73,87,Custom b1b9f6a,fca88469bae6120c461c8a4121991488a90318533ea5b4dd1973cffb639b716f,v NED → vận tốc dọc • vₓ = [Rᵀv]ₓ
